@@ -1,0 +1,15 @@
+# Healthcare Digital Twin — T2DM + CKD
+# Core (stdlib-only modules: no external deps for twin builder, clinical rules, safety guardrails)
+
+# API layer
+fastapi>=0.104.0
+uvicorn>=0.24.0
+
+# Clinician dashboard
+streamlit>=1.28.0
+
+# Testing
+pytest>=7.4.0
+
+# Optional: .env loading (if not using export)
+python-dotenv>=1.0.0
