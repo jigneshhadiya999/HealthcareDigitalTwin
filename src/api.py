@@ -105,12 +105,12 @@ async def list_patients():
         return {"patients": patients, "count": len(patients), "source": "snapshots"}
 
     try:
-        patients = client.query("patients", {"select": "fhir_id,given_name,family_name,birth_date,gender", "order": "family_name.asc"})
+        patients = client.query("patients", {"select": "fhir_id,full_name,birth_date,gender", "order": "full_name.asc"})
         result = []
         for p in patients:
             result.append({
                 "fhir_id": p["fhir_id"],
-                "name": f"{p.get('given_name', '')} {p.get('family_name', '')}".strip(),
+                "name": p.get("full_name") or "",
                 "birth_date": p.get("birth_date"),
                 "gender": p.get("gender"),
             })

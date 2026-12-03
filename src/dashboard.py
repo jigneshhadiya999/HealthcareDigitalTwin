@@ -28,6 +28,16 @@ except ImportError:
     print("Streamlit not installed. Run: pip install streamlit --break-system-packages")
     sys.exit(1)
 
+# Streamlit Cloud stores credentials in st.secrets. Copy them into environment
+# variables before src.* imports read config/settings.py.
+import os
+try:
+    for _key in ("SUPABASE_URL", "SUPABASE_KEY"):
+        if _key in st.secrets and not os.getenv(_key):
+            os.environ[_key] = str(st.secrets[_key])
+except Exception:
+    pass
+
 from src.clinical_rules import (
     classify_ckd_stage,
     classify_hba1c,
@@ -82,14 +92,50 @@ st.caption("T2DM + CKD Clinical Decision Support — Trustworthy AI Multi-Agent 
 # DATA LOADING
 # ======================================================================
 
-@st.cache_data
-def load_twins() -> list[dict]:
+from src.twin_builder import SupabaseClient, TwinBuilder
+
+
+def _load_snapshot_twins() -> list[dict]:
     twins = []
     if SNAPSHOT_DIR.exists():
         for f in sorted(SNAPSHOT_DIR.glob("twin_*.json")):
             with open(f) as fh:
                 twins.append(json.load(fh))
     return twins
+
+
+@st.cache_data(ttl=600, show_spinner="Loading patient data...")
+def load_twins_with_source() -> tuple[list[dict], str]:
+    """Build twins from live Supabase when credentials are set; otherwise use snapshot files."""
+    client = SupabaseClient()
+    if client.available:
+        try:
+            builder = TwinBuilder(client)
+            rows = client.query("patients", {"select": "fhir_id"})
+            twins = [builder.build_from_supabase(r["fhir_id"]) for r in rows]
+            if twins:
+                return twins, f"live Supabase ({len(twins)} patients)"
+        except Exception as exc:
+            return _load_snapshot_twins(), f"snapshot files (Supabase error: {exc})"
+    return _load_snapshot_twins(), "snapshot files (Supabase not configured)"
+
+
+def save_signoff(client: SupabaseClient, payload: dict) -> None:
+    """Insert one clinician sign-off row through the Supabase REST API."""
+    import urllib.request
+    req = urllib.request.Request(
+        f"{client.url}/rest/v1/clinician_signoffs",
+        data=json.dumps(payload).encode("utf-8"),
+        method="POST",
+        headers={
+            "apikey": client.key,
+            "Authorization": f"Bearer {client.key}",
+            "Content-Type": "application/json",
+            "Prefer": "return=minimal",
+        },
+    )
+    with urllib.request.urlopen(req):
+        pass
 
 @st.cache_data
 def load_cohort_summary() -> dict | None:
@@ -122,7 +168,8 @@ def load_scenario_library():
     except ImportError:
         return []
 
-twins = load_twins()
+twins, data_source = load_twins_with_source()
+st.caption(f"Data source: {data_source}")
 summary = load_cohort_summary()
 pipeline = load_pipeline_result()
 benchmark = load_benchmark_report()
@@ -553,6 +600,10 @@ if "6. Clinical Alerts" in selected_sections:
 if "7. Agent Pipeline Results" in selected_sections:
     st.markdown("---")
     st.header("7️⃣ Multi-Agent Pipeline Results")
+    st.caption(
+        "Deterministic rule-based agents with no LLM calls. This view shows the stored "
+        "pipeline run from data/pipeline_result.json, so near-zero timings are expected."
+    )
 
     if pipeline is None:
         st.info("No pipeline results found. Run: `python scripts/run_pipeline.py`")
@@ -856,6 +907,48 @@ if "10. Clinical Documentation" in selected_sections:
             "In a production system, this note would be saved to the patient record. "
             "Current implementation is display-only."
         )
+
+
+# ======================================================================
+# CLINICIAN SIGN-OFF (human-in-the-loop; saved to Supabase)
+# ======================================================================
+if "10. Clinical Documentation" in selected_sections:
+    st.subheader("✍️ Clinician Sign-off")
+    st.caption(
+        "Human review of this patient's digital twin and AI outputs. Saved to the "
+        "clinician_signoffs table when Supabase is configured."
+    )
+    with st.form("clinician_signoff_form", clear_on_submit=True):
+        reviewer_name = st.text_input("Reviewer name")
+        reviewer_role = st.text_input("Role / credentials (e.g. MBBS, Consultant Nephrologist)")
+        decision = st.selectbox(
+            "Decision",
+            ["approved", "approved_with_changes", "needs_review", "rejected"],
+        )
+        comments = st.text_area("Comments", height=100)
+        submitted = st.form_submit_button("Save sign-off")
+
+    if submitted:
+        if not reviewer_name.strip():
+            st.error("Reviewer name is required.")
+        else:
+            client = SupabaseClient()
+            if not client.available:
+                st.warning("Supabase is not configured, so this sign-off was not saved.")
+            else:
+                payload = {
+                    "patient_fhir_id": twin["meta"]["patient_fhir_id"],
+                    "reviewer_name": reviewer_name.strip(),
+                    "reviewer_role": reviewer_role.strip() or None,
+                    "decision": decision,
+                    "comments": comments.strip() or None,
+                    "twin_snapshot_at": datetime.datetime.now(datetime.timezone.utc).isoformat(),
+                }
+                try:
+                    save_signoff(client, payload)
+                    st.success("Sign-off saved.")
+                except Exception as exc:
+                    st.error(f"Could not save sign-off: {exc}")
 
 
 # ======================================================================
