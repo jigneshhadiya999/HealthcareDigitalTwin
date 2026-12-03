@@ -89,7 +89,7 @@ class TwinBuilder:
         twin = {
             "meta": {
                 "patient_fhir_id": patient.get("fhir_id"),
-                "patient_name": f"{patient.get('given_name', '')} {patient.get('family_name', '')}".strip(),
+                "patient_name": patient.get("full_name") or f"{patient.get('given_name', '')} {patient.get('family_name', '')}".strip(),
                 "birth_date": patient.get("birth_date"),
                 "gender": patient.get("gender"),
                 "generated_at": datetime.now(tz=__import__('datetime').timezone.utc).isoformat(),
@@ -107,10 +107,10 @@ class TwinBuilder:
         # --- Longitudinal lab summaries ---
         obs_by_lab = defaultdict(list)
         for obs in observations:
-            loinc = obs.get("loinc_code", "")
+            loinc = obs.get("code") or obs.get("loinc_code", "")
             lab_name = LOINC_TO_NAME.get(loinc)
             if lab_name and lab_name in KEY_LABS:
-                val = _try_float(obs.get("value"))
+                val = _try_float(obs.get("value_num") if obs.get("value_num") is not None else obs.get("value"))
                 if val is not None:
                     obs_by_lab[lab_name].append({
                         "value": val,
@@ -159,7 +159,7 @@ class TwinBuilder:
             status = (cond.get("clinical_status") or "").lower()
             if status in ("active", "recurrence", "relapse", ""):
                 twin["active_conditions"].append({
-                    "code": cond.get("snomed_code", ""),
+                    "code": cond.get("code") or cond.get("snomed_code", ""),
                     "display": cond.get("display", ""),
                     "clinical_status": cond.get("clinical_status", ""),
                     "onset_date": cond.get("onset_date", ""),
@@ -174,7 +174,7 @@ class TwinBuilder:
                     "code": med.get("rxnorm_code", med.get("code", "")),
                     "display": med.get("display", ""),
                     "status": med.get("status", ""),
-                    "authored_on": med.get("authored_on", ""),
+                    "authored_on": med.get("authored_date") or med.get("authored_on", ""),
                     "source_resource_id": med.get("fhir_id", ""),
                 })
 
