@@ -193,7 +193,7 @@ twin = twins[patient_options[selected]]
 if summary:
     st.sidebar.markdown("---")
     st.sidebar.subheader("📊 Cohort Overview")
-    st.sidebar.metric("Total Patients", summary.get("cohort_size", 0))
+    st.sidebar.metric("Total Patients", len(twins))
     st.sidebar.metric("Total Flags", summary.get("total_flags", 0))
     critical_count = len([
         f for f in summary.get("critical_and_high_flags", [])
