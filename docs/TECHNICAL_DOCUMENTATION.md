@@ -742,6 +742,10 @@ BenchmarkRunner().run_all()
 - No integration with live EHR systems — designed as a demonstration platform
 - LLM-enhanced agent modes require API keys and are optional
 
+### 14.2A Deviation from the Original Plan: HAPI FHIR Server
+
+The original design routed Synthea FHIR R4 bundles through a HAPI FHIR server. That server was not built. Synthea bundles were parsed directly by the ingestion code (`src/ingest.py`) and loaded into Supabase PostgreSQL. The FHIR R4 resource structure and the LOINC, SNOMED CT and RxNorm codes were kept, so the data model stays FHIR-aligned, but no data was exchanged through a HAPI server. HAPI integration remains listed under Future Work.
+
 ### 14.3 Future Work
 
 - Integration with HAPI FHIR server for standardized data exchange
