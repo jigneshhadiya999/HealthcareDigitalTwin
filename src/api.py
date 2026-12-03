@@ -251,3 +251,55 @@ async def n8n_monitor(payload: dict):
     twin = await get_patient_twin(fhir_id, refresh=True)
     flags = twin.get("clinical_flags", [])
     return {"patient_id": fhir_id, "alert_count": len(flags), "flags": flags}
+
+
+@app.post("/evaluate", tags=["n8n"])
+async def n8n_evaluate(payload: dict | None = None):
+    """Run the 42-case golden benchmark (used by the Benchmark and Reporting workflows)."""
+    from src.evaluation.benchmark_runner import BenchmarkRunner
+    runner = BenchmarkRunner(str(PROJECT_ROOT / "data" / "test_patient_export.json"))
+    report = runner.run_all()
+    report = report.get("benchmark_report", report)
+    return {
+        "passed": report.get("passed", 0),
+        "failed": report.get("failed", 0),
+        "total_tests": report.get("total_cases", report.get("total_tests", 0)),
+        "pass_rate": report.get("pass_rate", 0),
+        "timestamp": report.get("timestamp"),
+    }
+
+
+@app.post("/scenario/run", tags=["n8n"])
+async def n8n_scenario_run(payload: dict):
+    """Run one what-if scenario against a twin (used by the Scenario Simulation workflow)."""
+    from src.scenarios.scenario_runner import run_scenario_suite
+    scenario_id = payload.get("scenario_id")
+    twin = payload.get("twin_state") or {}
+    result = run_scenario_suite(twin, [scenario_id] if scenario_id else None)
+    if isinstance(result, dict):
+        result["scenario_id"] = scenario_id
+    return result
+
+
+@app.post("/pipeline/run", tags=["n8n"])
+async def n8n_pipeline_run(payload: dict):
+    """Run the 8-agent pipeline on a twin state (used by the Agent Pipeline workflow)."""
+    from src.agents.orchestrator import AgentOrchestrator
+    return AgentOrchestrator().run_full_pipeline(payload)
+
+
+@app.post("/ingest", tags=["n8n"])
+async def n8n_ingest(payload: dict | None = None):
+    """Load the Synthea FHIR bundles into Supabase (used by the Data Ingestion workflow)."""
+    import json as _json
+    from src.ingest import BUNDLE_DIR, process_bundle, ingest_via_rest
+    files = sorted(BUNDLE_DIR.glob("cohort_t2dm_ckd_[0-9]*.json"))
+    if not files:
+        raise HTTPException(status_code=404, detail=f"No bundle files found in {BUNDLE_DIR}")
+    loaded = 0
+    for f in files:
+        with open(f, encoding="utf-8") as fh:
+            parsed = process_bundle(_json.load(fh))
+        ingest_via_rest(parsed)
+        loaded += 1
+    return {"status": "completed", "files_processed": loaded, "records": loaded}
