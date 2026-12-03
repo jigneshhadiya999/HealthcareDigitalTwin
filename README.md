@@ -31,7 +31,7 @@ The platform ingests Synthea-generated synthetic patient data (10 patients, 17,5
 - **KDIGO 2012 Guidelines** for CKD staging (G1-G5)
 - **Safety-First Architecture** with grounding checks, red-flag escalation, confidence scoring
 - **22+ Clinical Scenarios** with what-if simulation
-- **8 n8n Workflow Orchestrations** for end-to-end automation
+- **8 n8n Workflow Orchestrations** driving the automation endpoints (configured in n8n Cloud; workflow exports are not included in this repository)
 - **12-Section Clinician Dashboard** built with Streamlit
 
 ---
@@ -50,18 +50,18 @@ DIGITAL TWIN BUILDER
         |
         v
 8-AGENT AI ANALYSIS PIPELINE
-  1. Glycemic Management    5. Medication Safety
-  2. Renal Function         6. Risk Stratification
-  3. Cardiovascular Risk    7. Clinical Documentation
-  4. Clinical Evidence      8. Patient Communication
+  1. Patient Data           5. Clinical Evidence
+  2. Clinical Monitoring    6. Twin Simulation
+  3. Medication Safety      7. Trust & Safety
+  4. Clinical Reasoning     8. Documentation
 
-  5-Layer Orchestrator: Validation > Parallel Execution
-  > Cross-Agent Synthesis > Safety Review > Formatting
+  5-Layer Orchestrator: Data > Reasoning > Simulation
+  > Trust & Safety > Documentation
         |
         v
 SAFETY & OUTPUT LAYER
   Grounding Checks | Red-Flag Escalation | Confidence Score
-  Streamlit Dashboard (12 sections) | FastAPI (5 endpoints)
+  Streamlit Dashboard (12 sections) | FastAPI (13 endpoints)
 ```
 
 ## Clinical Domain Coverage
@@ -94,24 +94,28 @@ SAFETY & OUTPUT LAYER
 
 ## 8-Agent AI Pipeline
 
-| # | Agent | Key Analysis | Safety Integration |
-|---|-------|-------------|-------------------|
-| 1 | Glycemic Management | HbA1c trends, glucose patterns, insulin needs | Hypoglycemia risk flags |
-| 2 | Renal Function | eGFR staging, UACR trends, CKD progression | Nephrotoxic drug alerts |
-| 3 | Cardiovascular Risk | BP analysis, lipid trends, cardiac risk | Hypertensive crisis flags |
-| 4 | Clinical Evidence | Literature matching, guideline adherence | Evidence grounding checks |
-| 5 | Medication Safety | Drug interactions, renal dosing, contraindications | Red-flag escalation |
-| 6 | Risk Stratification | Multi-morbidity scoring, progression modeling | Composite risk alerts |
-| 7 | Clinical Documentation | Structured summaries, timeline generation | Completeness validation |
-| 8 | Patient Communication | Health literacy adaptation, action items | Safety message review |
+| # | Agent | Module | Key Analysis |
+|---|-------|--------|--------------|
+| 1 | Patient Data | `patient_data_agent.py` | Longitudinal history, FHIR resource organisation, missing/conflicting data detection, structured context for other agents |
+| 2 | Clinical Monitoring | `clinical_monitoring_agent.py` | Vitals and lab evaluation, current vs previous comparison, clinically significant change and deterioration flags |
+| 3 | Medication Safety | `medication_safety_agent.py` | Medication list review, allergies, interactions, renal-function dosing concerns, unsafe-recommendation detection |
+| 4 | Clinical Reasoning | `clinical_reasoning_agent.py` | Synthesis across agents, interpretation of findings, differential considerations, uncertainty, escalation triggers |
+| 5 | Clinical Evidence | `evidence_agent.py` | Verification of claims against KDIGO, ADA and other authoritative guidance |
+| 6 | Digital Twin Simulation | `simulation_agent.py` | Hypothetical event application, twin state transitions, pre- vs post-event comparison |
+| 7 | Trust & Safety Validation | `trust_safety_agent.py` | Hallucination, contradiction and grounding review of every other agent's output; produces the trust report |
+| 8 | Clinical Documentation | `documentation_agent.py` | Clinical summaries, progress notes and structured reports from twin state and agent outputs |
 
 ### 5-Layer Orchestrator Pipeline
 
-1. **Input Validation** - Twin state completeness and schema verification
-2. **Parallel Agent Execution** - All 8 agents run concurrently on validated twin state
-3. **Cross-Agent Synthesis** - Conflict detection, finding correlation, priority ranking
-4. **Safety Review** - Red-flag aggregation, grounding verification, confidence scoring
-5. **Output Formatting** - Structured clinical report with citations and confidence levels
+Agents are grouped into dependency layers by `src/agents/orchestrator.py`, so each layer only runs once the inputs it depends on exist:
+
+1. **Data layer** - Patient Data, Clinical Monitoring and Medication Safety agents build the factual picture from the twin state
+2. **Reasoning layer** - Clinical Reasoning and Clinical Evidence agents interpret those findings against guidelines
+3. **Simulation layer** (optional) - the Simulation agent runs only when a what-if scenario is supplied
+4. **Trust & safety layer** - the Trust & Safety Validation agent reviews every preceding output for grounding, contradictions and safety violations
+5. **Documentation layer** - the Clinical Documentation agent assembles the structured clinical report
+
+Layer order is fixed; within the data layer the agents are independent and the layer is structured to allow parallel execution.
 
 ## Medication-Renal Safety Rules
 
@@ -137,12 +141,12 @@ SAFETY & OUTPUT LAYER
 
 | Category | Tests | Pass Rate | Description |
 |----------|-------|-----------|-------------|
-| Twin Builder | 8 | 100% | State construction, lab summaries, CKD staging |
-| Clinical Rules | 10 | 100% | Medication safety, threshold alerts, interactions |
-| Agent Pipeline | 8 | 100% | Individual agent outputs, orchestrator flow |
-| Safety Guardrails | 8 | 100% | Grounding checks, red flags, confidence scoring |
-| Scenario Simulation | 4 | 100% | What-if events, state transitions, alert cascades |
-| API & Integration | 4 | 100% | Endpoint responses, data flow, error handling |
+| `ckd_staging` | 8 | 100% | KDIGO G1-G5 classification across eGFR boundaries |
+| `glycemic_control` | 6 | 100% | HbA1c and glucose interpretation, target thresholds |
+| `medication_safety` | 8 | 100% | Renal dosing rules, contraindications, interactions |
+| `clinical_alerts` | 8 | 100% | Threshold alerts and red-flag generation |
+| `safety_guardrails` | 6 | 100% | Grounding checks, data-gap detection, confidence scoring |
+| `agent_integration` | 6 | 100% | Agent outputs and orchestrator pipeline flow |
 | **Total** | **42** | **100%** | **Zero regressions across all categories** |
 
 ## Clinical Scenario Simulation
@@ -189,46 +193,60 @@ SAFETY & OUTPUT LAYER
 ```
 HealthcareDigitalTwin/
 |-- config/
-|   |-- settings.py              # Configuration and environment
+|   |-- settings.py                    # Configuration and environment
 |-- src/
-|   |-- ingest.py                # FHIR R4 bundle parser
-|   |-- twin_builder.py          # Digital twin state builder
-|   |-- clinical_rules.py        # Clinical rule engine
-|   |-- safety_guardrails.py     # Safety and grounding checks
-|   |-- api.py                   # FastAPI service (5 endpoints)
-|   |-- dashboard.py             # Streamlit dashboard (12 sections)
+|   |-- ingest.py                      # FHIR R4 bundle parser
+|   |-- twin_builder.py                # Digital twin state builder
+|   |-- clinical_rules.py              # Clinical rule engine
+|   |-- safety_guardrails.py           # Safety and grounding checks
+|   |-- api.py                         # FastAPI service (13 endpoints)
+|   |-- dashboard.py                   # Streamlit dashboard (12 sections)
 |   |-- agents/
-|   |   |-- base_agent.py        # Base agent class
-|   |   |-- glycemic_agent.py    # Glycemic management
-|   |   |-- renal_agent.py       # Renal function analysis
-|   |   |-- cardiovascular_agent.py
-|   |   |-- evidence_agent.py    # Clinical evidence
-|   |   |-- medication_agent.py  # Medication safety
-|   |   |-- risk_agent.py        # Risk stratification
-|   |   |-- documentation_agent.py
-|   |   |-- communication_agent.py
-|   |   |-- orchestrator.py      # 5-layer pipeline orchestrator
+|   |   |-- base_agent.py              # Base agent class
+|   |   |-- patient_data_agent.py      # Agent 1: patient data
+|   |   |-- clinical_monitoring_agent.py  # Agent 2: vitals and labs
+|   |   |-- medication_safety_agent.py # Agent 3: medication safety
+|   |   |-- clinical_reasoning_agent.py   # Agent 4: clinical reasoning
+|   |   |-- evidence_agent.py          # Agent 5: clinical evidence
+|   |   |-- simulation_agent.py        # Agent 6: twin simulation
+|   |   |-- trust_safety_agent.py      # Agent 7: trust and safety
+|   |   |-- documentation_agent.py     # Agent 8: documentation
+|   |   |-- orchestrator.py            # 5-layer pipeline orchestrator
 |   |-- evaluation/
-|   |   |-- benchmark_runner.py  # Evaluation framework
-|   |   |-- golden_dataset.py    # 42 golden test cases
+|   |   |-- benchmark_runner.py        # Evaluation framework
+|   |   |-- golden_dataset.py          # Golden test cases (42 run)
 |   |-- scenarios/
-|       |-- scenario_library.py  # 22+ clinical scenarios
-|       |-- scenario_runner.py   # Scenario execution engine
+|       |-- scenario_library.py        # 22+ clinical scenarios
+|       |-- scenario_runner.py         # Scenario execution engine
 |-- scripts/
-|   |-- run_pipeline.py          # Pipeline runner
-|   |-- generate_sample_bundles.py
+|   |-- run_pipeline.py                # End-to-end pipeline runner
+|   |-- generate_sample_bundles.py     # Synthea bundle generator
 |-- tests/
-|   |-- eval_twin.py             # 53-test evaluation harness
+|   |-- eval_twin.py                   # 53-test evaluation harness
 |-- sql/
-|   |-- schema.sql               # Database schema
-|   |-- sample_data.sql          # Synthetic patient data
-|   |-- micro_batch.sql          # Incremental processing
+|   |-- schema.sql                     # Consolidated database schema (start here)
+|   |-- phase7_create_tables.sql       # Historical incremental schema
+|   |-- phase7_ingest_data.sql         # Synthetic cohort load
+|   |-- phase8_export_patient.sql      # Patient export query
+|   |-- phase10_clinician_signoffs.sql # Sign-off table (historical)
+|   |-- batch_1..6.sql, exec_batch_1..8.sql  # Chunked loads
+|   |-- micro/mb_01..35.sql            # Micro-batch loads for large inserts
+|-- data/
+|   |-- sample_bundles/                # Synthea FHIR R4 bundles
+|   |-- twin_snapshots/                # Generated twin states
+|   |-- pipeline_result.json           # Latest pipeline output
+|   |-- benchmark_report.json          # Latest benchmark results
+|   |-- test_patient_export.json       # Offline test fixture
 |-- docs/
-|   |-- TECHNICAL_DOCUMENTATION.md
-|   |-- RESEARCH_PRESENTATION.md
+|   |-- TECHNICAL_DOCUMENTATION.md     # Full technical documentation
+|   |-- RESEARCH_PRESENTATION.md       # Research write-up
+|   |-- research_presentation.html      # Presentation (HTML)
+|   |-- system_architecture.html       # Architecture diagram (HTML)
 |-- requirements.txt
+|-- .env.example                       # Environment template
 |-- .gitignore
-|-- start_platform.bat           # Windows one-click launcher
+|-- LICENSE
+|-- start_platform.bat                 # Windows one-click launcher
 |-- README.md
 ```
 
@@ -276,39 +294,55 @@ python -m tests.eval_twin
 ### Database Setup
 
 1. Create a Supabase project
-2. Run `sql/schema.sql` in the SQL editor
-3. Run `sql/sample_data.sql` to load synthetic patient data
-4. Enable Row Level Security (RLS) on all tables
-5. Update `.env` with your Supabase URL and API key
+2. Run `sql/schema.sql` in the SQL Editor - this creates all six tables, their indexes, Row Level Security and service-role grants in one step
+3. Load the synthetic cohort with `sql/phase7_ingest_data.sql`, or run the chunked files (`sql/batch_1..6.sql`, then `sql/micro/mb_01..35.sql`) if your editor times out on the single large file
+4. Copy `.env.example` to `.env` and set `SUPABASE_URL` and `SUPABASE_KEY`
+
+RLS is enabled with no policies defined, so only the `service_role` key can read or write. Add explicit policies before exposing any table to an anon client.
+
+The database is optional: with no Supabase credentials configured, the pipeline and dashboard fall back to the Synthea bundles in `data/sample_bundles/` and the twin snapshots in `data/twin_snapshots/`.
 
 ## API Endpoints
 
+**Core endpoints**
+
 | Method | Endpoint | Description |
 |--------|---------|-------------|
-| GET | `/patients` | List all patients |
-| GET | `/patients/{id}/twin` | Get digital twin state |
-| GET | `/patients/{id}/analysis` | Run full agent pipeline |
-| POST | `/scenarios/simulate` | Execute what-if scenario |
 | GET | `/health` | System health check |
+| GET | `/patients` | List all patients |
+| GET | `/patients/{fhir_id}/twin` | Get digital twin state |
+| GET | `/patients/{fhir_id}/flags` | Clinical flags for one patient |
+| GET | `/cohort/summary` | Cohort-level summary |
+
+**Automation endpoints** (called by the n8n workflows)
+
+| Method | Endpoint | Description |
+|--------|---------|-------------|
+| GET | `/cohort/ids` | Patient id list for workflow fan-out |
+| GET | `/twin/{fhir_id}` | Fetch a stored twin state |
+| POST | `/twin/{fhir_id}/build` | Rebuild a twin state |
+| POST | `/pipeline/run` | Run the full 8-agent pipeline |
+| POST | `/monitor` | Threshold monitoring sweep |
+| POST | `/evaluate` | Execute the golden benchmark suite |
+| POST | `/scenario/run` | Execute a what-if scenario |
+| POST | `/ingest` | Trigger FHIR bundle ingestion |
+
+Interactive OpenAPI docs are served at `/docs` once the API is running.
 
 ## Database Schema
 
-12 Supabase (PostgreSQL) tables with RLS enabled:
+Six Supabase (PostgreSQL) tables, all with RLS enabled (`sql/schema.sql`):
 
 | Table | Records | Purpose |
 |-------|---------|--------|
-| patients | 10 | FHIR Patient resources |
-| observations | 16,865 | Lab results (LOINC coded) |
-| conditions | 182 | Diagnoses (SNOMED CT) |
-| medications | 516 | Prescriptions (RxNorm) |
-| twin_states | Dynamic | Digital twin snapshots |
-| agent_outputs | Dynamic | Agent analysis results |
-| clinical_alerts | Dynamic | Safety alert history |
-| scenarios | 22+ | Simulation definitions |
-| scenario_results | Dynamic | Simulation outputs |
-| eval_results | 42 | Benchmark test results |
-| audit_log | Dynamic | System audit trail |
-| user_preferences | Dynamic | Dashboard settings |
+| `patients` | 10 | FHIR Patient resources |
+| `observations` | 16,865 | Lab results (LOINC coded) |
+| `conditions` | 182 | Diagnoses (SNOMED CT) |
+| `medications` | 516 | Prescriptions (RxNorm) |
+| `ingestion_runs` | Per load | Ingestion audit trail (counts, failures, run metadata) |
+| `clinician_signoffs` | Per review | Human-in-the-loop sign-off decisions and comments |
+
+Twin states, agent outputs, scenario results and benchmark reports are **not** database tables - they are generated artifacts written to `data/` as JSON (`data/twin_snapshots/`, `data/pipeline_result.json`, `data/benchmark_report.json`), which keeps every run reproducible from the repository alone.
 
 ## Contributing
 
@@ -322,7 +356,7 @@ This project is for portfolio demonstration and educational purposes. Contributi
 
 ## License
 
-This project is licensed for research and educational use only. See the disclaimer above.
+Released under a **Research and Educational Use License** - see [LICENSE](LICENSE) for the full terms, including the non-commercial condition and the clinical disclaimer.
 
 ## Author
 
