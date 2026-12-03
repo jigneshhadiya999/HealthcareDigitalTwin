@@ -1,0 +1,28 @@
+{
+  "run_id": "20261202_063950",
+  "generated_at": "2026-12-02T06:39:50.830815+00:00",
+  "cohort_size": 2,
+  "ckd_distribution": {
+    "G3b": 2
+  },
+  "glycemic_summary": {
+    "Poorly controlled diabetes": 2
+  },
+  "critical_and_high_flags": [
+    {
+      "patient": "Coleman27 Huel628",
+      "patient_id": "8143897c",
+      "type": "declining_egfr",
+      "severity": "high",
+      "message": "eGFR trending downward \u2014 assess for rapid progression (>5 mL/min/1.73m\u00b2/year)."
+    },
+    {
+      "patient": "Coleman27 Huel628",
+      "patient_id": "8143897c",
+      "type": "declining_egfr",
+      "severity": "high",
+      "message": "eGFR trending downward \u2014 assess for rapid progression (>5 mL/min/1.73m\u00b2/year)."
+    }
+  ],
+  "total_flags": 18
+}

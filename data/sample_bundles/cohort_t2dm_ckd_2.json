@@ -1,0 +1,1314 @@
+{
+  "resourceType": "Bundle",
+  "id": "bbb2ecb1-1e6e-4c3f-bcf7-d6d15dfd4608",
+  "type": "transaction",
+  "entry": [
+    {
+      "fullUrl": "urn:uuid:06feccc7-7faa-4334-92c0-80b4b57accbd",
+      "resource": {
+        "resourceType": "Observation",
+        "id": "7937d6ff-ee6a-4b06-a8d7-f46f12329dcb",
+        "status": "final",
+        "category": [
+          {
+            "coding": [
+              {
+                "system": "http://terminology.hl7.org/CodeSystem/observation-category",
+                "code": "laboratory"
+              }
+            ]
+          }
+        ],
+        "code": {
+          "coding": [
+            {
+              "system": "http://loinc.org",
+              "code": "33914-3",
+              "display": "Glomerular filtration rate/1.73 sq M.predicted"
+            }
+          ],
+          "text": "Glomerular filtration rate/1.73 sq M.predicted"
+        },
+        "subject": {
+          "reference": "Patient/b0f49c80-b59b-4df6-8292-40ce8b8f8612"
+        },
+        "effectiveDateTime": "2023-01-15T00:00:00Z",
+        "valueQuantity": {
+          "value": 73.3,
+          "unit": "mL/min/{1.73_m2}",
+          "system": "http://unitsofmeasure.org",
+          "code": "mL/min/{1.73_m2}"
+        }
+      },
+      "request": {
+        "method": "POST",
+        "url": "Observation"
+      }
+    },
+    {
+      "fullUrl": "urn:uuid:112fd63e-d016-457e-b546-a768b4e90e33",
+      "resource": {
+        "resourceType": "Observation",
+        "id": "ef2ec1b3-04b2-4683-999d-02169d611278",
+        "status": "final",
+        "category": [
+          {
+            "coding": [
+              {
+                "system": "http://terminology.hl7.org/CodeSystem/observation-category",
+                "code": "laboratory"
+              }
+            ]
+          }
+        ],
+        "code": {
+          "coding": [
+            {
+              "system": "http://loinc.org",
+              "code": "4548-4",
+              "display": "Hemoglobin A1c/Hemoglobin.total in Blood"
+            }
+          ],
+          "text": "Hemoglobin A1c/Hemoglobin.total in Blood"
+        },
+        "subject": {
+          "reference": "Patient/b0f49c80-b59b-4df6-8292-40ce8b8f8612"
+        },
+        "effectiveDateTime": "2023-01-15T00:00:00Z",
+        "valueQuantity": {
+          "value": 7.2,
+          "unit": "%",
+          "system": "http://unitsofmeasure.org",
+          "code": "%"
+        }
+      },
+      "request": {
+        "method": "POST",
+        "url": "Observation"
+      }
+    },
+    {
+      "fullUrl": "urn:uuid:8b916623-a327-417b-9566-fa4b3a936896",
+      "resource": {
+        "resourceType": "Observation",
+        "id": "d11b0b7b-cddf-4652-8e39-960efaba55a4",
+        "status": "final",
+        "category": [
+          {
+            "coding": [
+              {
+                "system": "http://terminology.hl7.org/CodeSystem/observation-category",
+                "code": "laboratory"
+              }
+            ]
+          }
+        ],
+        "code": {
+          "coding": [
+            {
+              "system": "http://loinc.org",
+              "code": "9318-7",
+              "display": "Albumin/Creatinine [Mass Ratio] in Urine"
+            }
+          ],
+          "text": "Albumin/Creatinine [Mass Ratio] in Urine"
+        },
+        "subject": {
+          "reference": "Patient/b0f49c80-b59b-4df6-8292-40ce8b8f8612"
+        },
+        "effectiveDateTime": "2023-01-15T00:00:00Z",
+        "valueQuantity": {
+          "value": 244.6,
+          "unit": "mg/g",
+          "system": "http://unitsofmeasure.org",
+          "code": "mg/g"
+        }
+      },
+      "request": {
+        "method": "POST",
+        "url": "Observation"
+      }
+    },
+    {
+      "fullUrl": "urn:uuid:5f6e4837-984b-4348-950b-45d1dd2aa324",
+      "resource": {
+        "resourceType": "Observation",
+        "id": "0c32887d-dbf2-47aa-a1ba-d21216121ea7",
+        "status": "final",
+        "category": [
+          {
+            "coding": [
+              {
+                "system": "http://terminology.hl7.org/CodeSystem/observation-category",
+                "code": "laboratory"
+              }
+            ]
+          }
+        ],
+        "code": {
+          "coding": [
+            {
+              "system": "http://loinc.org",
+              "code": "2160-0",
+              "display": "Creatinine [Mass/volume] in Serum or Plasma"
+            }
+          ],
+          "text": "Creatinine [Mass/volume] in Serum or Plasma"
+        },
+        "subject": {
+          "reference": "Patient/b0f49c80-b59b-4df6-8292-40ce8b8f8612"
+        },
+        "effectiveDateTime": "2023-01-15T00:00:00Z",
+        "valueQuantity": {
+          "value": 2.59,
+          "unit": "mg/dL",
+          "system": "http://unitsofmeasure.org",
+          "code": "mg/dL"
+        }
+      },
+      "request": {
+        "method": "POST",
+        "url": "Observation"
+      }
+    },
+    {
+      "fullUrl": "urn:uuid:9be5bbff-631b-4ca2-a4de-a78a6d310c8a",
+      "resource": {
+        "resourceType": "Observation",
+        "id": "16a3e9b3-b75b-45ce-b8b7-9108988ba9a3",
+        "status": "final",
+        "category": [
+          {
+            "coding": [
+              {
+                "system": "http://terminology.hl7.org/CodeSystem/observation-category",
+                "code": "laboratory"
+              }
+            ]
+          }
+        ],
+        "code": {
+          "coding": [
+            {
+              "system": "http://loinc.org",
+              "code": "8480-6",
+              "display": "Systolic blood pressure"
+            }
+          ],
+          "text": "Systolic blood pressure"
+        },
+        "subject": {
+          "reference": "Patient/b0f49c80-b59b-4df6-8292-40ce8b8f8612"
+        },
+        "effectiveDateTime": "2023-01-15T00:00:00Z",
+        "valueQuantity": {
+          "value": 123,
+          "unit": "mmHg",
+          "system": "http://unitsofmeasure.org",
+          "code": "mmHg"
+        }
+      },
+      "request": {
+        "method": "POST",
+        "url": "Observation"
+      }
+    },
+    {
+      "fullUrl": "urn:uuid:08f3d6a2-83fd-43a0-9477-48c45ffc4115",
+      "resource": {
+        "resourceType": "Observation",
+        "id": "2295d917-402d-43ea-ab46-a37a2d940392",
+        "status": "final",
+        "category": [
+          {
+            "coding": [
+              {
+                "system": "http://terminology.hl7.org/CodeSystem/observation-category",
+                "code": "laboratory"
+              }
+            ]
+          }
+        ],
+        "code": {
+          "coding": [
+            {
+              "system": "http://loinc.org",
+              "code": "8462-4",
+              "display": "Diastolic blood pressure"
+            }
+          ],
+          "text": "Diastolic blood pressure"
+        },
+        "subject": {
+          "reference": "Patient/b0f49c80-b59b-4df6-8292-40ce8b8f8612"
+        },
+        "effectiveDateTime": "2023-01-15T00:00:00Z",
+        "valueQuantity": {
+          "value": 85,
+          "unit": "mmHg",
+          "system": "http://unitsofmeasure.org",
+          "code": "mmHg"
+        }
+      },
+      "request": {
+        "method": "POST",
+        "url": "Observation"
+      }
+    },
+    {
+      "fullUrl": "urn:uuid:d5f160f2-4d53-4fd5-8bd8-9f2428b24a0f",
+      "resource": {
+        "resourceType": "Observation",
+        "id": "e1e16c95-309b-44e2-8ddb-4c2231f493e9",
+        "status": "final",
+        "category": [
+          {
+            "coding": [
+              {
+                "system": "http://terminology.hl7.org/CodeSystem/observation-category",
+                "code": "laboratory"
+              }
+            ]
+          }
+        ],
+        "code": {
+          "coding": [
+            {
+              "system": "http://loinc.org",
+              "code": "2345-7",
+              "display": "Glucose [Mass/volume] in Serum or Plasma"
+            }
+          ],
+          "text": "Glucose [Mass/volume] in Serum or Plasma"
+        },
+        "subject": {
+          "reference": "Patient/b0f49c80-b59b-4df6-8292-40ce8b8f8612"
+        },
+        "effectiveDateTime": "2023-01-15T00:00:00Z",
+        "valueQuantity": {
+          "value": 105.3,
+          "unit": "mg/dL",
+          "system": "http://unitsofmeasure.org",
+          "code": "mg/dL"
+        }
+      },
+      "request": {
+        "method": "POST",
+        "url": "Observation"
+      }
+    },
+    {
+      "fullUrl": "urn:uuid:69f0cef3-7206-4bdd-a9a4-0ff5dbb2abc1",
+      "resource": {
+        "resourceType": "Observation",
+        "id": "2f821bf3-b1a6-4d9f-9a9f-8e3a30193829",
+        "status": "final",
+        "category": [
+          {
+            "coding": [
+              {
+                "system": "http://terminology.hl7.org/CodeSystem/observation-category",
+                "code": "laboratory"
+              }
+            ]
+          }
+        ],
+        "code": {
+          "coding": [
+            {
+              "system": "http://loinc.org",
+              "code": "33914-3",
+              "display": "Glomerular filtration rate/1.73 sq M.predicted"
+            }
+          ],
+          "text": "Glomerular filtration rate/1.73 sq M.predicted"
+        },
+        "subject": {
+          "reference": "Patient/b0f49c80-b59b-4df6-8292-40ce8b8f8612"
+        },
+        "effectiveDateTime": "2023-07-14T00:00:00Z",
+        "valueQuantity": {
+          "value": 71.5,
+          "unit": "mL/min/{1.73_m2}",
+          "system": "http://unitsofmeasure.org",
+          "code": "mL/min/{1.73_m2}"
+        }
+      },
+      "request": {
+        "method": "POST",
+        "url": "Observation"
+      }
+    },
+    {
+      "fullUrl": "urn:uuid:163cc475-61e9-49cd-af77-53f85b990324",
+      "resource": {
+        "resourceType": "Observation",
+        "id": "f65381b4-3a63-4dd6-bdb8-fb9d3642e89e",
+        "status": "final",
+        "category": [
+          {
+            "coding": [
+              {
+                "system": "http://terminology.hl7.org/CodeSystem/observation-category",
+                "code": "laboratory"
+              }
+            ]
+          }
+        ],
+        "code": {
+          "coding": [
+            {
+              "system": "http://loinc.org",
+              "code": "4548-4",
+              "display": "Hemoglobin A1c/Hemoglobin.total in Blood"
+            }
+          ],
+          "text": "Hemoglobin A1c/Hemoglobin.total in Blood"
+        },
+        "subject": {
+          "reference": "Patient/b0f49c80-b59b-4df6-8292-40ce8b8f8612"
+        },
+        "effectiveDateTime": "2023-07-14T00:00:00Z",
+        "valueQuantity": {
+          "value": 6.4,
+          "unit": "%",
+          "system": "http://unitsofmeasure.org",
+          "code": "%"
+        }
+      },
+      "request": {
+        "method": "POST",
+        "url": "Observation"
+      }
+    },
+    {
+      "fullUrl": "urn:uuid:2ccec212-0bcd-4375-8076-0a64c90db096",
+      "resource": {
+        "resourceType": "Observation",
+        "id": "69f5cf5f-8153-4f9f-b1fa-28117a4282c8",
+        "status": "final",
+        "category": [
+          {
+            "coding": [
+              {
+                "system": "http://terminology.hl7.org/CodeSystem/observation-category",
+                "code": "laboratory"
+              }
+            ]
+          }
+        ],
+        "code": {
+          "coding": [
+            {
+              "system": "http://loinc.org",
+              "code": "9318-7",
+              "display": "Albumin/Creatinine [Mass Ratio] in Urine"
+            }
+          ],
+          "text": "Albumin/Creatinine [Mass Ratio] in Urine"
+        },
+        "subject": {
+          "reference": "Patient/b0f49c80-b59b-4df6-8292-40ce8b8f8612"
+        },
+        "effectiveDateTime": "2023-07-14T00:00:00Z",
+        "valueQuantity": {
+          "value": 285.9,
+          "unit": "mg/g",
+          "system": "http://unitsofmeasure.org",
+          "code": "mg/g"
+        }
+      },
+      "request": {
+        "method": "POST",
+        "url": "Observation"
+      }
+    },
+    {
+      "fullUrl": "urn:uuid:0a22e5c1-309d-4c64-a27d-68172ac4191b",
+      "resource": {
+        "resourceType": "Observation",
+        "id": "cd9b910c-172d-46c4-b161-daa29d9e83c3",
+        "status": "final",
+        "category": [
+          {
+            "coding": [
+              {
+                "system": "http://terminology.hl7.org/CodeSystem/observation-category",
+                "code": "laboratory"
+              }
+            ]
+          }
+        ],
+        "code": {
+          "coding": [
+            {
+              "system": "http://loinc.org",
+              "code": "2160-0",
+              "display": "Creatinine [Mass/volume] in Serum or Plasma"
+            }
+          ],
+          "text": "Creatinine [Mass/volume] in Serum or Plasma"
+        },
+        "subject": {
+          "reference": "Patient/b0f49c80-b59b-4df6-8292-40ce8b8f8612"
+        },
+        "effectiveDateTime": "2023-07-14T00:00:00Z",
+        "valueQuantity": {
+          "value": 2.89,
+          "unit": "mg/dL",
+          "system": "http://unitsofmeasure.org",
+          "code": "mg/dL"
+        }
+      },
+      "request": {
+        "method": "POST",
+        "url": "Observation"
+      }
+    },
+    {
+      "fullUrl": "urn:uuid:a4ea410f-b886-4628-8fb1-f4e8dd6bcfe3",
+      "resource": {
+        "resourceType": "Observation",
+        "id": "8d1343de-8836-43a0-8ee6-84961547f6de",
+        "status": "final",
+        "category": [
+          {
+            "coding": [
+              {
+                "system": "http://terminology.hl7.org/CodeSystem/observation-category",
+                "code": "laboratory"
+              }
+            ]
+          }
+        ],
+        "code": {
+          "coding": [
+            {
+              "system": "http://loinc.org",
+              "code": "8480-6",
+              "display": "Systolic blood pressure"
+            }
+          ],
+          "text": "Systolic blood pressure"
+        },
+        "subject": {
+          "reference": "Patient/b0f49c80-b59b-4df6-8292-40ce8b8f8612"
+        },
+        "effectiveDateTime": "2023-07-14T00:00:00Z",
+        "valueQuantity": {
+          "value": 156,
+          "unit": "mmHg",
+          "system": "http://unitsofmeasure.org",
+          "code": "mmHg"
+        }
+      },
+      "request": {
+        "method": "POST",
+        "url": "Observation"
+      }
+    },
+    {
+      "fullUrl": "urn:uuid:90e7be23-2768-4e53-b7fc-8d43f7d2b760",
+      "resource": {
+        "resourceType": "Observation",
+        "id": "e59610ee-191c-4022-a78d-72518b93cb15",
+        "status": "final",
+        "category": [
+          {
+            "coding": [
+              {
+                "system": "http://terminology.hl7.org/CodeSystem/observation-category",
+                "code": "laboratory"
+              }
+            ]
+          }
+        ],
+        "code": {
+          "coding": [
+            {
+              "system": "http://loinc.org",
+              "code": "8462-4",
+              "display": "Diastolic blood pressure"
+            }
+          ],
+          "text": "Diastolic blood pressure"
+        },
+        "subject": {
+          "reference": "Patient/b0f49c80-b59b-4df6-8292-40ce8b8f8612"
+        },
+        "effectiveDateTime": "2023-07-14T00:00:00Z",
+        "valueQuantity": {
+          "value": 93,
+          "unit": "mmHg",
+          "system": "http://unitsofmeasure.org",
+          "code": "mmHg"
+        }
+      },
+      "request": {
+        "method": "POST",
+        "url": "Observation"
+      }
+    },
+    {
+      "fullUrl": "urn:uuid:4ca1c162-8440-4009-95c6-1e3ca1c88cdf",
+      "resource": {
+        "resourceType": "Observation",
+        "id": "585b4fb1-c7c0-419d-9aeb-91438c52940d",
+        "status": "final",
+        "category": [
+          {
+            "coding": [
+              {
+                "system": "http://terminology.hl7.org/CodeSystem/observation-category",
+                "code": "laboratory"
+              }
+            ]
+          }
+        ],
+        "code": {
+          "coding": [
+            {
+              "system": "http://loinc.org",
+              "code": "2345-7",
+              "display": "Glucose [Mass/volume] in Serum or Plasma"
+            }
+          ],
+          "text": "Glucose [Mass/volume] in Serum or Plasma"
+        },
+        "subject": {
+          "reference": "Patient/b0f49c80-b59b-4df6-8292-40ce8b8f8612"
+        },
+        "effectiveDateTime": "2023-07-14T00:00:00Z",
+        "valueQuantity": {
+          "value": 106.3,
+          "unit": "mg/dL",
+          "system": "http://unitsofmeasure.org",
+          "code": "mg/dL"
+        }
+      },
+      "request": {
+        "method": "POST",
+        "url": "Observation"
+      }
+    },
+    {
+      "fullUrl": "urn:uuid:71bede3f-c90e-405c-90a0-5f86dbf87e47",
+      "resource": {
+        "resourceType": "Observation",
+        "id": "db5da9ba-f40b-466a-83f9-8fd3016b2e15",
+        "status": "final",
+        "category": [
+          {
+            "coding": [
+              {
+                "system": "http://terminology.hl7.org/CodeSystem/observation-category",
+                "code": "laboratory"
+              }
+            ]
+          }
+        ],
+        "code": {
+          "coding": [
+            {
+              "system": "http://loinc.org",
+              "code": "33914-3",
+              "display": "Glomerular filtration rate/1.73 sq M.predicted"
+            }
+          ],
+          "text": "Glomerular filtration rate/1.73 sq M.predicted"
+        },
+        "subject": {
+          "reference": "Patient/b0f49c80-b59b-4df6-8292-40ce8b8f8612"
+        },
+        "effectiveDateTime": "2024-03-10T00:00:00Z",
+        "valueQuantity": {
+          "value": 64.6,
+          "unit": "mL/min/{1.73_m2}",
+          "system": "http://unitsofmeasure.org",
+          "code": "mL/min/{1.73_m2}"
+        }
+      },
+      "request": {
+        "method": "POST",
+        "url": "Observation"
+      }
+    },
+    {
+      "fullUrl": "urn:uuid:35ee40ee-41fe-47fd-b3d6-19830feddf60",
+      "resource": {
+        "resourceType": "Observation",
+        "id": "69d0cb7c-2cba-462d-9bca-06ece8c5bde5",
+        "status": "final",
+        "category": [
+          {
+            "coding": [
+              {
+                "system": "http://terminology.hl7.org/CodeSystem/observation-category",
+                "code": "laboratory"
+              }
+            ]
+          }
+        ],
+        "code": {
+          "coding": [
+            {
+              "system": "http://loinc.org",
+              "code": "4548-4",
+              "display": "Hemoglobin A1c/Hemoglobin.total in Blood"
+            }
+          ],
+          "text": "Hemoglobin A1c/Hemoglobin.total in Blood"
+        },
+        "subject": {
+          "reference": "Patient/b0f49c80-b59b-4df6-8292-40ce8b8f8612"
+        },
+        "effectiveDateTime": "2024-03-10T00:00:00Z",
+        "valueQuantity": {
+          "value": 6.8,
+          "unit": "%",
+          "system": "http://unitsofmeasure.org",
+          "code": "%"
+        }
+      },
+      "request": {
+        "method": "POST",
+        "url": "Observation"
+      }
+    },
+    {
+      "fullUrl": "urn:uuid:d3d29bc0-9372-46eb-9817-a0a3d28cab52",
+      "resource": {
+        "resourceType": "Observation",
+        "id": "120c8eb7-5614-46d9-8e7a-b1e8111fe0ba",
+        "status": "final",
+        "category": [
+          {
+            "coding": [
+              {
+                "system": "http://terminology.hl7.org/CodeSystem/observation-category",
+                "code": "laboratory"
+              }
+            ]
+          }
+        ],
+        "code": {
+          "coding": [
+            {
+              "system": "http://loinc.org",
+              "code": "9318-7",
+              "display": "Albumin/Creatinine [Mass Ratio] in Urine"
+            }
+          ],
+          "text": "Albumin/Creatinine [Mass Ratio] in Urine"
+        },
+        "subject": {
+          "reference": "Patient/b0f49c80-b59b-4df6-8292-40ce8b8f8612"
+        },
+        "effectiveDateTime": "2024-03-10T00:00:00Z",
+        "valueQuantity": {
+          "value": 311.4,
+          "unit": "mg/g",
+          "system": "http://unitsofmeasure.org",
+          "code": "mg/g"
+        }
+      },
+      "request": {
+        "method": "POST",
+        "url": "Observation"
+      }
+    },
+    {
+      "fullUrl": "urn:uuid:5bfa1bcb-ac9d-48dd-a5b4-d4d36b234cd0",
+      "resource": {
+        "resourceType": "Observation",
+        "id": "3a4ee541-5665-43f4-b605-8825b992235d",
+        "status": "final",
+        "category": [
+          {
+            "coding": [
+              {
+                "system": "http://terminology.hl7.org/CodeSystem/observation-category",
+                "code": "laboratory"
+              }
+            ]
+          }
+        ],
+        "code": {
+          "coding": [
+            {
+              "system": "http://loinc.org",
+              "code": "2160-0",
+              "display": "Creatinine [Mass/volume] in Serum or Plasma"
+            }
+          ],
+          "text": "Creatinine [Mass/volume] in Serum or Plasma"
+        },
+        "subject": {
+          "reference": "Patient/b0f49c80-b59b-4df6-8292-40ce8b8f8612"
+        },
+        "effectiveDateTime": "2024-03-10T00:00:00Z",
+        "valueQuantity": {
+          "value": 3.19,
+          "unit": "mg/dL",
+          "system": "http://unitsofmeasure.org",
+          "code": "mg/dL"
+        }
+      },
+      "request": {
+        "method": "POST",
+        "url": "Observation"
+      }
+    },
+    {
+      "fullUrl": "urn:uuid:cd1352cf-f226-4880-b755-1b0a98cad63a",
+      "resource": {
+        "resourceType": "Observation",
+        "id": "c4bc0766-6324-408d-9008-76c864143e29",
+        "status": "final",
+        "category": [
+          {
+            "coding": [
+              {
+                "system": "http://terminology.hl7.org/CodeSystem/observation-category",
+                "code": "laboratory"
+              }
+            ]
+          }
+        ],
+        "code": {
+          "coding": [
+            {
+              "system": "http://loinc.org",
+              "code": "8480-6",
+              "display": "Systolic blood pressure"
+            }
+          ],
+          "text": "Systolic blood pressure"
+        },
+        "subject": {
+          "reference": "Patient/b0f49c80-b59b-4df6-8292-40ce8b8f8612"
+        },
+        "effectiveDateTime": "2024-03-10T00:00:00Z",
+        "valueQuantity": {
+          "value": 168,
+          "unit": "mmHg",
+          "system": "http://unitsofmeasure.org",
+          "code": "mmHg"
+        }
+      },
+      "request": {
+        "method": "POST",
+        "url": "Observation"
+      }
+    },
+    {
+      "fullUrl": "urn:uuid:fc0b6b16-9081-445d-ae37-6edea8eaf888",
+      "resource": {
+        "resourceType": "Observation",
+        "id": "b96f2074-cf77-48fc-bc20-e0af1fceadd0",
+        "status": "final",
+        "category": [
+          {
+            "coding": [
+              {
+                "system": "http://terminology.hl7.org/CodeSystem/observation-category",
+                "code": "laboratory"
+              }
+            ]
+          }
+        ],
+        "code": {
+          "coding": [
+            {
+              "system": "http://loinc.org",
+              "code": "8462-4",
+              "display": "Diastolic blood pressure"
+            }
+          ],
+          "text": "Diastolic blood pressure"
+        },
+        "subject": {
+          "reference": "Patient/b0f49c80-b59b-4df6-8292-40ce8b8f8612"
+        },
+        "effectiveDateTime": "2024-03-10T00:00:00Z",
+        "valueQuantity": {
+          "value": 83,
+          "unit": "mmHg",
+          "system": "http://unitsofmeasure.org",
+          "code": "mmHg"
+        }
+      },
+      "request": {
+        "method": "POST",
+        "url": "Observation"
+      }
+    },
+    {
+      "fullUrl": "urn:uuid:18487e93-52c6-4c13-abb5-c30166eed163",
+      "resource": {
+        "resourceType": "Observation",
+        "id": "2261c509-d896-4c9b-b783-4c98948e86ac",
+        "status": "final",
+        "category": [
+          {
+            "coding": [
+              {
+                "system": "http://terminology.hl7.org/CodeSystem/observation-category",
+                "code": "laboratory"
+              }
+            ]
+          }
+        ],
+        "code": {
+          "coding": [
+            {
+              "system": "http://loinc.org",
+              "code": "2345-7",
+              "display": "Glucose [Mass/volume] in Serum or Plasma"
+            }
+          ],
+          "text": "Glucose [Mass/volume] in Serum or Plasma"
+        },
+        "subject": {
+          "reference": "Patient/b0f49c80-b59b-4df6-8292-40ce8b8f8612"
+        },
+        "effectiveDateTime": "2024-03-10T00:00:00Z",
+        "valueQuantity": {
+          "value": 134.4,
+          "unit": "mg/dL",
+          "system": "http://unitsofmeasure.org",
+          "code": "mg/dL"
+        }
+      },
+      "request": {
+        "method": "POST",
+        "url": "Observation"
+      }
+    },
+    {
+      "fullUrl": "urn:uuid:18796882-6dd2-4f09-8dd7-9f59764e7110",
+      "resource": {
+        "resourceType": "Observation",
+        "id": "7081a643-121a-4e5d-936f-8a9ec92740af",
+        "status": "final",
+        "category": [
+          {
+            "coding": [
+              {
+                "system": "http://terminology.hl7.org/CodeSystem/observation-category",
+                "code": "laboratory"
+              }
+            ]
+          }
+        ],
+        "code": {
+          "coding": [
+            {
+              "system": "http://loinc.org",
+              "code": "39156-5",
+              "display": "Body mass index (BMI)"
+            }
+          ],
+          "text": "Body mass index (BMI)"
+        },
+        "subject": {
+          "reference": "Patient/b0f49c80-b59b-4df6-8292-40ce8b8f8612"
+        },
+        "effectiveDateTime": "2023-01-15T00:00:00Z",
+        "valueQuantity": {
+          "value": 34.9,
+          "unit": "kg/m2",
+          "system": "http://unitsofmeasure.org",
+          "code": "kg/m2"
+        }
+      },
+      "request": {
+        "method": "POST",
+        "url": "Observation"
+      }
+    },
+    {
+      "fullUrl": "urn:uuid:0086468c-0f1c-4408-bb69-9f9e6f379746",
+      "resource": {
+        "resourceType": "Observation",
+        "id": "cf212444-4d66-4f1b-a54e-d1187b18e46a",
+        "status": "final",
+        "category": [
+          {
+            "coding": [
+              {
+                "system": "http://terminology.hl7.org/CodeSystem/observation-category",
+                "code": "laboratory"
+              }
+            ]
+          }
+        ],
+        "code": {
+          "coding": [
+            {
+              "system": "http://loinc.org",
+              "code": "2823-3",
+              "display": "Potassium [Moles/volume] in Serum or Plasma"
+            }
+          ],
+          "text": "Potassium [Moles/volume] in Serum or Plasma"
+        },
+        "subject": {
+          "reference": "Patient/b0f49c80-b59b-4df6-8292-40ce8b8f8612"
+        },
+        "effectiveDateTime": "2024-03-10T00:00:00Z",
+        "valueQuantity": {
+          "value": 3.6,
+          "unit": "mmol/L",
+          "system": "http://unitsofmeasure.org",
+          "code": "mmol/L"
+        }
+      },
+      "request": {
+        "method": "POST",
+        "url": "Observation"
+      }
+    },
+    {
+      "fullUrl": "urn:uuid:e6be4a10-9e90-4816-94a3-9583afdeacfa",
+      "resource": {
+        "resourceType": "Observation",
+        "id": "c3bb7671-e8e9-499e-9a3d-17246303fb40",
+        "status": "final",
+        "category": [
+          {
+            "coding": [
+              {
+                "system": "http://terminology.hl7.org/CodeSystem/observation-category",
+                "code": "laboratory"
+              }
+            ]
+          }
+        ],
+        "code": {
+          "coding": [
+            {
+              "system": "http://loinc.org",
+              "code": "718-7",
+              "display": "Hemoglobin [Mass/volume] in Blood"
+            }
+          ],
+          "text": "Hemoglobin [Mass/volume] in Blood"
+        },
+        "subject": {
+          "reference": "Patient/b0f49c80-b59b-4df6-8292-40ce8b8f8612"
+        },
+        "effectiveDateTime": "2024-03-10T00:00:00Z",
+        "valueQuantity": {
+          "value": 12.5,
+          "unit": "g/dL",
+          "system": "http://unitsofmeasure.org",
+          "code": "g/dL"
+        }
+      },
+      "request": {
+        "method": "POST",
+        "url": "Observation"
+      }
+    },
+    {
+      "fullUrl": "urn:uuid:b0136a8d-d086-4f24-96c3-e793ca1e3c8d",
+      "resource": {
+        "resourceType": "Condition",
+        "id": "42b3691a-1c7d-467f-a706-0ea18ed2b62f",
+        "clinicalStatus": {
+          "coding": [
+            {
+              "system": "http://terminology.hl7.org/CodeSystem/condition-clinical",
+              "code": "active"
+            }
+          ]
+        },
+        "verificationStatus": {
+          "coding": [
+            {
+              "system": "http://terminology.hl7.org/CodeSystem/condition-ver-status",
+              "code": "confirmed"
+            }
+          ]
+        },
+        "code": {
+          "coding": [
+            {
+              "system": "http://snomed.info/sct",
+              "code": "44054006",
+              "display": "Diabetes mellitus type 2"
+            }
+          ],
+          "text": "Diabetes mellitus type 2"
+        },
+        "subject": {
+          "reference": "Patient/b0f49c80-b59b-4df6-8292-40ce8b8f8612"
+        },
+        "onsetDateTime": "2013-12-23"
+      },
+      "request": {
+        "method": "POST",
+        "url": "Condition"
+      }
+    },
+    {
+      "fullUrl": "urn:uuid:6c5b9a5a-4987-4319-9f68-bce1217561d1",
+      "resource": {
+        "resourceType": "Condition",
+        "id": "036ec063-b09b-402c-93f3-002c34c547c1",
+        "clinicalStatus": {
+          "coding": [
+            {
+              "system": "http://terminology.hl7.org/CodeSystem/condition-clinical",
+              "code": "active"
+            }
+          ]
+        },
+        "verificationStatus": {
+          "coding": [
+            {
+              "system": "http://terminology.hl7.org/CodeSystem/condition-ver-status",
+              "code": "confirmed"
+            }
+          ]
+        },
+        "code": {
+          "coding": [
+            {
+              "system": "http://snomed.info/sct",
+              "code": "431855005",
+              "display": "Chronic kidney disease stage 2"
+            }
+          ],
+          "text": "Chronic kidney disease stage 2"
+        },
+        "subject": {
+          "reference": "Patient/b0f49c80-b59b-4df6-8292-40ce8b8f8612"
+        },
+        "onsetDateTime": "2022-07-11"
+      },
+      "request": {
+        "method": "POST",
+        "url": "Condition"
+      }
+    },
+    {
+      "fullUrl": "urn:uuid:c16cdf01-cfae-4ef2-b33e-3dc369cde0fc",
+      "resource": {
+        "resourceType": "Condition",
+        "id": "571bb00f-3cc2-4095-95e6-9cc725f1784b",
+        "clinicalStatus": {
+          "coding": [
+            {
+              "system": "http://terminology.hl7.org/CodeSystem/condition-clinical",
+              "code": "active"
+            }
+          ]
+        },
+        "verificationStatus": {
+          "coding": [
+            {
+              "system": "http://terminology.hl7.org/CodeSystem/condition-ver-status",
+              "code": "confirmed"
+            }
+          ]
+        },
+        "code": {
+          "coding": [
+            {
+              "system": "http://snomed.info/sct",
+              "code": "59621000",
+              "display": "Essential hypertension"
+            }
+          ],
+          "text": "Essential hypertension"
+        },
+        "subject": {
+          "reference": "Patient/b0f49c80-b59b-4df6-8292-40ce8b8f8612"
+        },
+        "onsetDateTime": "2013-12-23"
+      },
+      "request": {
+        "method": "POST",
+        "url": "Condition"
+      }
+    },
+    {
+      "fullUrl": "urn:uuid:bf23c13f-ef02-479b-9d25-d588d303a649",
+      "resource": {
+        "resourceType": "Condition",
+        "id": "7106df42-41ac-4989-9863-2f0e7ff62c32",
+        "clinicalStatus": {
+          "coding": [
+            {
+              "system": "http://terminology.hl7.org/CodeSystem/condition-clinical",
+              "code": "active"
+            }
+          ]
+        },
+        "verificationStatus": {
+          "coding": [
+            {
+              "system": "http://terminology.hl7.org/CodeSystem/condition-ver-status",
+              "code": "confirmed"
+            }
+          ]
+        },
+        "code": {
+          "coding": [
+            {
+              "system": "http://snomed.info/sct",
+              "code": "236499007",
+              "display": "Diabetic nephropathy"
+            }
+          ],
+          "text": "Diabetic nephropathy"
+        },
+        "subject": {
+          "reference": "Patient/b0f49c80-b59b-4df6-8292-40ce8b8f8612"
+        },
+        "onsetDateTime": "2022-07-11"
+      },
+      "request": {
+        "method": "POST",
+        "url": "Condition"
+      }
+    },
+    {
+      "fullUrl": "urn:uuid:832c4fec-0f08-468c-b7ef-97ef2238e093",
+      "resource": {
+        "resourceType": "MedicationRequest",
+        "id": "99993163-e675-45e5-8506-ab5a81345ffc",
+        "status": "active",
+        "intent": "order",
+        "medicationCodeableConcept": {
+          "coding": [
+            {
+              "system": "http://www.nlm.nih.gov/research/umls/rxnorm",
+              "code": "860975",
+              "display": "Metformin hydrochloride 500 MG Oral Tablet"
+            }
+          ],
+          "text": "Metformin hydrochloride 500 MG Oral Tablet"
+        },
+        "subject": {
+          "reference": "Patient/b0f49c80-b59b-4df6-8292-40ce8b8f8612"
+        },
+        "authoredOn": "2023-01-15T00:00:00Z"
+      },
+      "request": {
+        "method": "POST",
+        "url": "MedicationRequest"
+      }
+    },
+    {
+      "fullUrl": "urn:uuid:69939a85-e2f8-497a-81d2-06647c95b609",
+      "resource": {
+        "resourceType": "MedicationRequest",
+        "id": "d803994a-7f3f-4bcd-8c26-fd18e57fd940",
+        "status": "active",
+        "intent": "order",
+        "medicationCodeableConcept": {
+          "coding": [
+            {
+              "system": "http://www.nlm.nih.gov/research/umls/rxnorm",
+              "code": "1488564",
+              "display": "Dapagliflozin 10 MG Oral Tablet"
+            }
+          ],
+          "text": "Dapagliflozin 10 MG Oral Tablet"
+        },
+        "subject": {
+          "reference": "Patient/b0f49c80-b59b-4df6-8292-40ce8b8f8612"
+        },
+        "authoredOn": "2023-01-15T00:00:00Z"
+      },
+      "request": {
+        "method": "POST",
+        "url": "MedicationRequest"
+      }
+    },
+    {
+      "fullUrl": "urn:uuid:9bd1a2d1-e503-45db-8d2d-6aecd6cd6e74",
+      "resource": {
+        "resourceType": "MedicationRequest",
+        "id": "040462e7-2aa9-44ef-be13-df74367949df",
+        "status": "active",
+        "intent": "order",
+        "medicationCodeableConcept": {
+          "coding": [
+            {
+              "system": "http://www.nlm.nih.gov/research/umls/rxnorm",
+              "code": "314076",
+              "display": "Lisinopril 10 MG Oral Tablet"
+            }
+          ],
+          "text": "Lisinopril 10 MG Oral Tablet"
+        },
+        "subject": {
+          "reference": "Patient/b0f49c80-b59b-4df6-8292-40ce8b8f8612"
+        },
+        "authoredOn": "2023-01-15T00:00:00Z"
+      },
+      "request": {
+        "method": "POST",
+        "url": "MedicationRequest"
+      }
+    },
+    {
+      "fullUrl": "urn:uuid:1e124f5a-392d-4cb3-8bf4-1f55ff42f2e5",
+      "resource": {
+        "resourceType": "MedicationRequest",
+        "id": "f015ba82-c804-4939-9ccd-b3767031d540",
+        "status": "active",
+        "intent": "order",
+        "medicationCodeableConcept": {
+          "coding": [
+            {
+              "system": "http://www.nlm.nih.gov/research/umls/rxnorm",
+              "code": "597967",
+              "display": "Atorvastatin 20 MG Oral Tablet"
+            }
+          ],
+          "text": "Atorvastatin 20 MG Oral Tablet"
+        },
+        "subject": {
+          "reference": "Patient/b0f49c80-b59b-4df6-8292-40ce8b8f8612"
+        },
+        "authoredOn": "2023-01-15T00:00:00Z"
+      },
+      "request": {
+        "method": "POST",
+        "url": "MedicationRequest"
+      }
+    },
+    {
+      "fullUrl": "urn:uuid:9e895661-9169-4de1-8ea1-cb1de7ad897a",
+      "resource": {
+        "resourceType": "MedicationRequest",
+        "id": "51b032f9-2528-487a-b264-d3274ee9bcdd",
+        "status": "active",
+        "intent": "order",
+        "medicationCodeableConcept": {
+          "coding": [
+            {
+              "system": "http://www.nlm.nih.gov/research/umls/rxnorm",
+              "code": "310798",
+              "display": "Hydrochlorothiazide 25 MG Oral Tablet"
+            }
+          ],
+          "text": "Hydrochlorothiazide 25 MG Oral Tablet"
+        },
+        "subject": {
+          "reference": "Patient/b0f49c80-b59b-4df6-8292-40ce8b8f8612"
+        },
+        "authoredOn": "2023-01-15T00:00:00Z"
+      },
+      "request": {
+        "method": "POST",
+        "url": "MedicationRequest"
+      }
+    }
+  ]
+}

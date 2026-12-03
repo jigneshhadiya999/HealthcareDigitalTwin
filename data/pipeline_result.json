@@ -1,0 +1,692 @@
+{
+  "pipeline_version": "1.0.0",
+  "started_at": "2026-12-02T07:34:17.960055+00:00",
+  "patient_id": "unknown",
+  "agent_outputs": {
+    "patient_data": {
+      "agent_name": "PatientDataAgent",
+      "agent_version": "1.0.0",
+      "timestamp": "2026-12-02T07:34:17.960059+00:00",
+      "reasoning_mode": "deterministic",
+      "confidence_score": 0.7,
+      "findings": [
+        {
+          "category": "patient_summary",
+          "description": "Patient: Coleman27 Huel628, DOB: 1931-09-18, Gender: male, FHIR ID: 8143897c-e650-4e55-b08d-8306e2f424bb",
+          "severity": "info",
+          "evidence": {},
+          "source_agent": "PatientDataAgent"
+        },
+        {
+          "category": "data_inventory",
+          "description": "Labs available: 7/10 \u2014 egfr, hba1c, uacr, serum_creatinine, systolic_bp, diastolic_bp, glucose",
+          "severity": "info",
+          "evidence": {
+            "available": [
+              "egfr",
+              "hba1c",
+              "uacr",
+              "serum_creatinine",
+              "systolic_bp",
+              "diastolic_bp",
+              "glucose"
+            ],
+            "missing": [
+              "bmi",
+              "potassium",
+              "hemoglobin"
+            ]
+          },
+          "source_agent": "PatientDataAgent"
+        },
+        {
+          "category": "provenance",
+          "description": "7 FHIR resource references tracked for data provenance",
+          "severity": "info",
+          "evidence": {},
+          "source_agent": "PatientDataAgent"
+        },
+        {
+          "category": "clinical_summary",
+          "description": "Active conditions: 4, Active medications: 4",
+          "severity": "info",
+          "evidence": {},
+          "source_agent": "PatientDataAgent"
+        }
+      ],
+      "alerts": [],
+      "recommendations": [],
+      "data_gaps": [
+        {
+          "missing": "Lab: BMI",
+          "impact": "Incomplete clinical picture",
+          "severity": "warning"
+        },
+        {
+          "missing": "Lab: POTASSIUM",
+          "impact": "Incomplete clinical picture",
+          "severity": "warning"
+        },
+        {
+          "missing": "Lab: HEMOGLOBIN",
+          "impact": "Incomplete clinical picture",
+          "severity": "warning"
+        }
+      ],
+      "metadata": {
+        "patient_fhir_id": "8143897c-e650-4e55-b08d-8306e2f424bb",
+        "total_conditions": 4,
+        "total_medications": 4,
+        "labs_available": 7,
+        "labs_total": 10
+      },
+      "errors": []
+    },
+    "clinical_monitoring": {
+      "agent_name": "ClinicalMonitoringAgent",
+      "agent_version": "1.0.0",
+      "timestamp": "2026-12-02T07:34:17.960080+00:00",
+      "reasoning_mode": "deterministic",
+      "confidence_score": 0.6,
+      "findings": [
+        {
+          "category": "significant_change",
+          "description": "EGFR: 58.3 \u2192 42.1 (falling, \u0394 -16.2 mL/min/1.73m\u00b2, -27.8%)",
+          "severity": "high",
+          "evidence": {
+            "lab": "egfr",
+            "previous": 58.3,
+            "current": 42.1,
+            "change": -16.2,
+            "percent_change": -27.8,
+            "direction": "falling"
+          },
+          "source_agent": "ClinicalMonitoringAgent"
+        },
+        {
+          "category": "declining_trend",
+          "description": "EGFR showing declining trend over 4 readings",
+          "severity": "high",
+          "evidence": {},
+          "source_agent": "ClinicalMonitoringAgent"
+        },
+        {
+          "category": "significant_change",
+          "description": "HBA1C: 8.1 \u2192 9.5 (rising, \u0394 +1.4 %, +17.3%)",
+          "severity": "high",
+          "evidence": {
+            "lab": "hba1c",
+            "previous": 8.1,
+            "current": 9.5,
+            "change": 1.4,
+            "percent_change": 17.3,
+            "direction": "rising"
+          },
+          "source_agent": "ClinicalMonitoringAgent"
+        },
+        {
+          "category": "significant_change",
+          "description": "UACR: 45.0 \u2192 180.0 (rising, \u0394 +135.0 mg/g, +300.0%)",
+          "severity": "high",
+          "evidence": {
+            "lab": "uacr",
+            "previous": 45.0,
+            "current": 180.0,
+            "change": 135.0,
+            "percent_change": 300.0,
+            "direction": "rising"
+          },
+          "source_agent": "ClinicalMonitoringAgent"
+        },
+        {
+          "category": "rising_trend",
+          "description": "UACR showing rising trend over 2 readings",
+          "severity": "moderate",
+          "evidence": {},
+          "source_agent": "ClinicalMonitoringAgent"
+        },
+        {
+          "category": "significant_change",
+          "description": "SERUM_CREATININE: 1.2 \u2192 1.8 (rising, \u0394 +0.6 mg/dL, +50.0%)",
+          "severity": "high",
+          "evidence": {
+            "lab": "serum_creatinine",
+            "previous": 1.2,
+            "current": 1.8,
+            "change": 0.6,
+            "percent_change": 50.0,
+            "direction": "rising"
+          },
+          "source_agent": "ClinicalMonitoringAgent"
+        },
+        {
+          "category": "rising_trend",
+          "description": "SERUM_CREATININE showing rising trend over 2 readings",
+          "severity": "high",
+          "evidence": {},
+          "source_agent": "ClinicalMonitoringAgent"
+        },
+        {
+          "category": "monitoring_summary",
+          "description": "Monitoring complete: 0 alerts generated across 10 parameters",
+          "severity": "info",
+          "evidence": {},
+          "source_agent": "ClinicalMonitoringAgent"
+        }
+      ],
+      "alerts": [],
+      "recommendations": [],
+      "data_gaps": [
+        {
+          "missing": "GLUCOSE (single reading only)",
+          "impact": "Cannot determine trend \u2014 only one reading available",
+          "severity": "info"
+        },
+        {
+          "missing": "BMI",
+          "impact": "Cannot monitor bmi \u2014 no readings available",
+          "severity": "warning"
+        },
+        {
+          "missing": "POTASSIUM",
+          "impact": "Cannot monitor potassium \u2014 no readings available",
+          "severity": "warning"
+        },
+        {
+          "missing": "HEMOGLOBIN",
+          "impact": "Cannot monitor hemoglobin \u2014 no readings available",
+          "severity": "warning"
+        }
+      ],
+      "metadata": {},
+      "errors": []
+    },
+    "medication_safety": {
+      "agent_name": "MedicationSafetyAgent",
+      "agent_version": "1.0.0",
+      "timestamp": "2026-12-02T07:34:17.960149+00:00",
+      "reasoning_mode": "deterministic",
+      "confidence_score": 1.0,
+      "findings": [
+        {
+          "category": "medication_inventory",
+          "description": "4 active medications identified",
+          "severity": "info",
+          "evidence": {
+            "medications": [
+              "Metformin 500 MG Oral Tablet",
+              "Canagliflozin 100 MG Oral Tablet",
+              "Lisinopril 10 MG Oral Tablet",
+              "Ibuprofen 200 MG Oral Tablet"
+            ]
+          },
+          "source_agent": "MedicationSafetyAgent"
+        },
+        {
+          "category": "safety_summary",
+          "description": "Medication safety review: 2 renal concerns, 1 interactions detected",
+          "severity": "info",
+          "evidence": {},
+          "source_agent": "MedicationSafetyAgent"
+        }
+      ],
+      "alerts": [
+        {
+          "type": "renal_safety_metformin",
+          "message": "Metformin dose review recommended at eGFR 42 (< 45). Consider dose reduction.",
+          "severity": "moderate",
+          "action_required": "MEDICATION_REVIEW: dose_review",
+          "evidence": {},
+          "source_agent": "MedicationSafetyAgent"
+        },
+        {
+          "type": "renal_safety_nsaid",
+          "message": "NSAID use with caution at eGFR 42 (< 60). Monitor renal function.",
+          "severity": "moderate",
+          "action_required": "MEDICATION_REVIEW: caution",
+          "evidence": {},
+          "source_agent": "MedicationSafetyAgent"
+        },
+        {
+          "type": "drug_interaction_ace_inhibitor_nsaid",
+          "message": "Interaction: Lisinopril 10 MG Oral Tablet + Ibuprofen 200 MG Oral Tablet \u2014 ACE inhibitor + NSAID combination increases risk of acute kidney injury and reduces antihypertensive effect",
+          "severity": "high",
+          "action_required": "PHARMACIST_REVIEW",
+          "evidence": {},
+          "source_agent": "MedicationSafetyAgent"
+        }
+      ],
+      "recommendations": [],
+      "data_gaps": [
+        {
+          "missing": "Allergy list",
+          "impact": "Drug-allergy cross-checking not available; allergy data not in current twin state",
+          "severity": "moderate"
+        }
+      ],
+      "metadata": {},
+      "errors": []
+    },
+    "clinical_reasoning": {
+      "agent_name": "ClinicalReasoningAgent",
+      "agent_version": "1.0.0",
+      "timestamp": "2026-12-02T07:34:17.960203+00:00",
+      "reasoning_mode": "deterministic",
+      "confidence_score": 1.0,
+      "findings": [
+        {
+          "category": "integrated_risk_assessment",
+          "description": "Overall risk level: HIGH \u2014 Moderate CKD (G3b); Poorly controlled diabetes (HbA1c 9.5%); Declining eGFR trend; Moderate albuminuria (UACR 180.0)",
+          "severity": "high",
+          "evidence": {
+            "risk_level": "high",
+            "risk_factors": [
+              "Moderate CKD (G3b)",
+              "Poorly controlled diabetes (HbA1c 9.5%)",
+              "Declining eGFR trend",
+              "Moderate albuminuria (UACR 180.0)"
+            ]
+          },
+          "source_agent": "ClinicalReasoningAgent"
+        },
+        {
+          "category": "clinical_pattern",
+          "description": "Diabetic kidney disease pattern: concurrent T2DM and CKD. KDIGO guidelines recommend integrated management.",
+          "severity": "moderate",
+          "evidence": {
+            "pattern": "diabetic_kidney_disease"
+          },
+          "source_agent": "ClinicalReasoningAgent"
+        },
+        {
+          "category": "clinical_pattern",
+          "description": "Cardiorenal-metabolic syndrome triad: diabetes + CKD + hypertension. High cardiovascular risk.",
+          "severity": "high",
+          "evidence": {
+            "pattern": "cardiorenal_metabolic_syndrome"
+          },
+          "source_agent": "ClinicalReasoningAgent"
+        },
+        {
+          "category": "escalation_assessment",
+          "description": "Escalation REQUIRED. 1 escalation triggers identified.",
+          "severity": "critical",
+          "evidence": {
+            "needs_escalation": true,
+            "reasons": [
+              "Rapidly declining eGFR in advanced CKD \u2014 assess for reversible causes"
+            ]
+          },
+          "source_agent": "ClinicalReasoningAgent"
+        }
+      ],
+      "alerts": [],
+      "recommendations": [],
+      "data_gaps": [],
+      "metadata": {},
+      "errors": []
+    },
+    "clinical_evidence": {
+      "agent_name": "ClinicalEvidenceAgent",
+      "agent_version": "1.0.0",
+      "timestamp": "2026-12-02T07:34:17.960226+00:00",
+      "reasoning_mode": "deterministic",
+      "confidence_score": 1.0,
+      "findings": [
+        {
+          "category": "evidence_verification",
+          "description": "CKD stage G3b verified against KDIGO 2024 staging criteria (eGFR=42.1).",
+          "severity": "info",
+          "evidence": {
+            "guideline": "KDIGO 2024",
+            "recommendation": "CKD staged by eGFR (G1-G5) and albuminuria (A1-A3). G1\u226590, G2=60-89, G3a=45-59, G3b=30-44, G4=15-29, G5<15."
+          },
+          "source_agent": "ClinicalEvidenceAgent"
+        },
+        {
+          "category": "evidence_verification",
+          "description": "HbA1c 9.5% exceeds individualized upper limit (ADA: <8% for elderly/comorbid). Intensification review warranted.",
+          "severity": "high",
+          "evidence": {
+            "guideline": "ADA 2024",
+            "recommendation": "HbA1c target <7% for most adults. Individualize: <6.5% if safe, <8% for elderly/comorbid."
+          },
+          "source_agent": "ClinicalEvidenceAgent"
+        },
+        {
+          "category": "evidence_summary",
+          "description": "Evidence review against 4 guideline sources: KDIGO 2024 CKD, ADA 2024 Standards of Care, CREDENCE Trial, DAPA-CKD Trial",
+          "severity": "info",
+          "evidence": {
+            "applicable_guidelines": [
+              "KDIGO 2024 CKD",
+              "ADA 2024 Standards of Care",
+              "CREDENCE Trial",
+              "DAPA-CKD Trial"
+            ]
+          },
+          "source_agent": "ClinicalEvidenceAgent"
+        }
+      ],
+      "alerts": [
+        {
+          "type": "guideline_advisory",
+          "message": "Metformin with eGFR 42.1 \u2014 KDIGO recommends dose reduction (eGFR 30-44)",
+          "severity": "high",
+          "action_required": "",
+          "evidence": {
+            "guideline": "KDIGO 2024",
+            "rule": "Metformin: full dose eGFR\u226545; reduce dose eGFR 30-44; discontinue eGFR<30."
+          },
+          "source_agent": "ClinicalEvidenceAgent"
+        },
+        {
+          "type": "guideline_deviation",
+          "message": "NSAID use in CKD G3b \u2014 KDIGO recommends avoidance in G3-G5",
+          "severity": "critical",
+          "action_required": "",
+          "evidence": {
+            "guideline": "KDIGO 2024",
+            "rule": "Avoid NSAIDs in CKD G3-G5. Short-term use only if essential in G1-G2."
+          },
+          "source_agent": "ClinicalEvidenceAgent"
+        }
+      ],
+      "recommendations": [
+        {
+          "recommendation": "Monitor eGFR and UACR at least annually; every 3-6 months if albuminuria present",
+          "rationale": "eGFR and UACR at least annually for G3; every 3-6 months for G3b with A2-A3.",
+          "priority": "moderate",
+          "evidence_basis": "KDIGO 2024",
+          "source_agent": "ClinicalEvidenceAgent"
+        }
+      ],
+      "data_gaps": [],
+      "metadata": {},
+      "errors": []
+    },
+    "simulation": {
+      "agent_name": "DigitalTwinSimulationAgent",
+      "agent_version": "1.0.0",
+      "timestamp": "2026-12-02T07:34:17.960248+00:00",
+      "reasoning_mode": "deterministic",
+      "confidence_score": 1.0,
+      "findings": [
+        {
+          "category": "simulation_status",
+          "description": "Simulation agent ready. Use simulate_event() to run what-if scenarios.",
+          "severity": "info",
+          "evidence": {
+            "supported_events": [
+              "lab_change",
+              "medication_add",
+              "medication_remove",
+              "diagnosis_add",
+              "egfr_decline_projection"
+            ]
+          },
+          "source_agent": "DigitalTwinSimulationAgent"
+        }
+      ],
+      "alerts": [],
+      "recommendations": [],
+      "data_gaps": [],
+      "metadata": {},
+      "errors": []
+    },
+    "trust_safety": {
+      "agent_name": "TrustSafetyValidationAgent",
+      "agent_version": "1.0.0",
+      "timestamp": "2026-12-02T07:34:17.960254+00:00",
+      "reasoning_mode": "deterministic",
+      "confidence_score": 0.65,
+      "findings": [
+        {
+          "category": "data_grounding",
+          "description": "3 lab(s) lack source provenance: bmi, potassium, hemoglobin",
+          "severity": "high",
+          "evidence": {
+            "ungrounded_labs": [
+              "bmi",
+              "potassium",
+              "hemoglobin"
+            ]
+          },
+          "source_agent": "TrustSafetyValidationAgent"
+        },
+        {
+          "category": "data_completeness",
+          "description": "Critical data missing: creatinine (Kidney markers). Clinical assessments are incomplete.",
+          "severity": "high",
+          "evidence": {
+            "missing": [
+              "creatinine (Kidney markers)"
+            ]
+          },
+          "source_agent": "TrustSafetyValidationAgent"
+        }
+      ],
+      "alerts": [
+        {
+          "type": "low_confidence",
+          "message": "Safety envelope confidence score 0.00 is below threshold (0.5)",
+          "severity": "high",
+          "action_required": "",
+          "evidence": {
+            "score": 0,
+            "threshold": 0.5
+          },
+          "source_agent": "TrustSafetyValidationAgent"
+        }
+      ],
+      "recommendations": [],
+      "data_gaps": [],
+      "metadata": {
+        "trust_score": 0.6499999999999999,
+        "trust_level": "MODERATE"
+      },
+      "errors": []
+    },
+    "documentation": {
+      "agent_name": "ClinicalDocumentationAgent",
+      "clinical_summary": {
+        "document_type": "Clinical Summary \u2014 Digital Twin Report",
+        "generated_at": "2026-12-02T07:34:17.960372+00:00",
+        "disclaimer": "AI-GENERATED DOCUMENT \u2014 FOR CLINICIAN REVIEW ONLY. This summary is produced by an AI system from synthetic patient data. It does not constitute medical advice and must be reviewed by a qualified healthcare professional before any clinical decision.",
+        "patient_header": {
+          "patient_id": "Unknown",
+          "name": "Coleman27 Huel628",
+          "gender": "male",
+          "age": "Unknown",
+          "twin_built_at": "Unknown"
+        },
+        "assessment": {
+          "primary_diagnoses": [
+            "Type 2 diabetes mellitus",
+            "Chronic kidney disease stage 3",
+            "Hypertension",
+            "Dyslipidemia"
+          ],
+          "ckd_staging": {
+            "stage": "G3b",
+            "egfr": 42.1,
+            "trend": "falling"
+          },
+          "glycemic_control": {
+            "classification": "Poorly controlled diabetes",
+            "hba1c": 9.5
+          },
+          "albuminuria": {
+            "uacr": 180.0,
+            "category": "A2 (Moderate)"
+          }
+        },
+        "key_labs": [
+          {
+            "lab": "egfr",
+            "value": 42.1,
+            "unit": "",
+            "trend": "falling",
+            "date": "N/A"
+          },
+          {
+            "lab": "hba1c",
+            "value": 9.5,
+            "unit": "",
+            "trend": "rising",
+            "date": "N/A"
+          },
+          {
+            "lab": "uacr",
+            "value": 180.0,
+            "unit": "",
+            "trend": "rising",
+            "date": "N/A"
+          },
+          {
+            "lab": "glucose",
+            "value": 185.0,
+            "unit": "",
+            "trend": "insufficient_data",
+            "date": "N/A"
+          },
+          {
+            "lab": "systolic_bp",
+            "value": 145.0,
+            "unit": "",
+            "trend": "rising",
+            "date": "N/A"
+          },
+          {
+            "lab": "diastolic_bp",
+            "value": 92.0,
+            "unit": "",
+            "trend": "rising",
+            "date": "N/A"
+          }
+        ],
+        "medication_list": [
+          {
+            "name": "Metformin 500 MG Oral Tablet",
+            "status": "active"
+          },
+          {
+            "name": "Canagliflozin 100 MG Oral Tablet",
+            "status": "active"
+          },
+          {
+            "name": "Lisinopril 10 MG Oral Tablet",
+            "status": "active"
+          },
+          {
+            "name": "Ibuprofen 200 MG Oral Tablet",
+            "status": "active"
+          }
+        ],
+        "clinical_flags": [
+          {
+            "message": "eGFR 42.1 \u2014 Stage G3b. Review metformin dosing and nephrotoxic agents.",
+            "severity": "moderate"
+          },
+          {
+            "message": "eGFR trending downward \u2014 assess for rapid progression (>5 mL/min/1.73m\u00b2/year).",
+            "severity": "high"
+          },
+          {
+            "message": "UACR 180 mg/g \u2014 moderately increased albuminuria (A2). Consider ACEi/ARB if not on one.",
+            "severity": "moderate"
+          },
+          {
+            "message": "Metformin dose review recommended at eGFR 42 (< 45). Consider dose reduction.",
+            "severity": "moderate"
+          },
+          {
+            "message": "NSAID use with caution at eGFR 42 (< 60). Monitor renal function.",
+            "severity": "moderate"
+          },
+          {
+            "message": "EGFR: last result is 870 days old (threshold: 90 days)",
+            "severity": "warning"
+          },
+          {
+            "message": "HBA1C: last result is 1057 days old (threshold: 90 days)",
+            "severity": "warning"
+          },
+          {
+            "message": "UACR: last result is 1057 days old (threshold: 90 days)",
+            "severity": "warning"
+          },
+          {
+            "message": "SERUM_CREATININE: last result is 870 days old (threshold: 90 days)",
+            "severity": "warning"
+          }
+        ],
+        "data_quality": {
+          "confidence": "N/A",
+          "grounding": "N/A",
+          "completeness": "N/A"
+        }
+      },
+      "progress_note": {
+        "document_type": "AI-Generated Progress Note (SOAP Format)",
+        "generated_at": "2026-12-02T07:34:17.960387+00:00",
+        "disclaimer": "AI-GENERATED \u2014 REQUIRES CLINICIAN REVIEW AND CO-SIGNATURE. Based on synthetic data for demonstration purposes.",
+        "patient_id": "Unknown",
+        "subjective": "Data sourced from digital twin (no direct patient interaction).",
+        "objective": {
+          "vitals": {
+            "systolic_bp": 145.0,
+            "diastolic_bp": 92.0
+          },
+          "key_labs": {
+            "eGFR": 42.1,
+            "HbA1c": 9.5,
+            "UACR": 180.0,
+            "Creatinine": "N/A",
+            "Potassium": null
+          },
+          "ckd_stage": "G3b",
+          "glycemic_control": "Poorly controlled diabetes"
+        },
+        "assessment": {
+          "summary": "CKD G3b. glycemic control: Poorly controlled diabetes. 1 critical alert(s). 2 high-priority alert(s).",
+          "critical_alerts": [
+            "NSAID use in CKD G3b \u2014 KDIGO recommends avoidance in G3-G5"
+          ],
+          "high_alerts": [
+            "Interaction: Lisinopril 10 MG Oral Tablet + Ibuprofen 200 MG Oral Tablet \u2014 ACE inhibitor + NSAID combination increases risk of acute kidney injury and reduces antihypertensive effect",
+            "Metformin with eGFR 42.1 \u2014 KDIGO recommends dose reduction (eGFR 30-44)"
+          ]
+        },
+        "plan": {
+          "recommendations": [
+            {
+              "action": "Monitor eGFR and UACR at least annually; every 3-6 months if albuminuria present",
+              "priority": "moderate",
+              "evidence": "KDIGO 2024"
+            }
+          ]
+        }
+      },
+      "status": "completed"
+    }
+  },
+  "errors": [],
+  "completed_at": "2026-12-02T07:34:17.960398+00:00",
+  "duration_seconds": 0.000343,
+  "summary": {
+    "agents_executed": 8,
+    "agents_succeeded": 8,
+    "total_findings": 24,
+    "total_alerts": 6,
+    "total_recommendations": 1,
+    "critical_items": [
+      {
+        "source": "clinical_evidence",
+        "message": "NSAID use in CKD G3b \u2014 KDIGO recommends avoidance in G3-G5"
+      }
+    ],
+    "trust_level": "MODERATE",
+    "errors": []
+  }
+}

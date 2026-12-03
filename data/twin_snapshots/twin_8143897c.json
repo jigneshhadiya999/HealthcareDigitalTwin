@@ -1,0 +1,270 @@
+{
+  "meta": {
+    "patient_fhir_id": "8143897c-e650-4e55-b08d-8306e2f424bb",
+    "patient_name": "Coleman27 Huel628",
+    "birth_date": "1931-09-18",
+    "gender": "male",
+    "generated_at": "2026-12-02T06:39:50.829684+00:00",
+    "version": "1.0.0"
+  },
+  "labs": {
+    "egfr": {
+      "latest_value": 42.1,
+      "latest_date": "2024-07-15",
+      "latest_unit": "mL/min/1.73m2",
+      "previous_value": 58.3,
+      "previous_date": "2024-01-10",
+      "trend": "falling",
+      "total_readings": 4,
+      "source_resource_id": "obs-egfr-004"
+    },
+    "hba1c": {
+      "latest_value": 9.5,
+      "latest_date": "2024-01-10",
+      "latest_unit": "%",
+      "previous_value": 8.1,
+      "previous_date": "2023-06-20",
+      "trend": "rising",
+      "total_readings": 3,
+      "source_resource_id": "obs-hba1c-003"
+    },
+    "uacr": {
+      "latest_value": 180.0,
+      "latest_date": "2024-01-10",
+      "latest_unit": "mg/g",
+      "previous_value": 45.0,
+      "previous_date": "2023-06-20",
+      "trend": "rising",
+      "total_readings": 2,
+      "source_resource_id": "obs-uacr-002"
+    },
+    "serum_creatinine": {
+      "latest_value": 1.8,
+      "latest_date": "2024-07-15",
+      "latest_unit": "mg/dL",
+      "previous_value": 1.2,
+      "previous_date": "2023-01-15",
+      "trend": "rising",
+      "total_readings": 2,
+      "source_resource_id": "obs-creat-002"
+    },
+    "systolic_bp": {
+      "latest_value": 145.0,
+      "latest_date": "2024-07-15",
+      "latest_unit": "mmHg",
+      "previous_value": 138.0,
+      "previous_date": "2024-01-10",
+      "trend": "rising",
+      "total_readings": 2,
+      "source_resource_id": "obs-sbp-002"
+    },
+    "diastolic_bp": {
+      "latest_value": 92.0,
+      "latest_date": "2024-07-15",
+      "latest_unit": "mmHg",
+      "previous_value": 85.0,
+      "previous_date": "2024-01-10",
+      "trend": "rising",
+      "total_readings": 2,
+      "source_resource_id": "obs-dbp-002"
+    },
+    "glucose": {
+      "latest_value": 185.0,
+      "latest_date": "2024-07-15",
+      "latest_unit": "mg/dL",
+      "previous_value": null,
+      "previous_date": null,
+      "trend": "insufficient_data",
+      "total_readings": 1,
+      "source_resource_id": "obs-glucose-001"
+    },
+    "bmi": {
+      "latest_value": null,
+      "latest_date": null,
+      "latest_unit": null,
+      "previous_value": null,
+      "previous_date": null,
+      "trend": "insufficient_data",
+      "total_readings": 0,
+      "source_resource_id": null
+    },
+    "potassium": {
+      "latest_value": null,
+      "latest_date": null,
+      "latest_unit": null,
+      "previous_value": null,
+      "previous_date": null,
+      "trend": "insufficient_data",
+      "total_readings": 0,
+      "source_resource_id": null
+    },
+    "hemoglobin": {
+      "latest_value": null,
+      "latest_date": null,
+      "latest_unit": null,
+      "previous_value": null,
+      "previous_date": null,
+      "trend": "insufficient_data",
+      "total_readings": 0,
+      "source_resource_id": null
+    }
+  },
+  "active_conditions": [
+    {
+      "code": "44054006",
+      "display": "Type 2 diabetes mellitus",
+      "clinical_status": "active",
+      "onset_date": "2015-03-10",
+      "source_resource_id": "cond-001"
+    },
+    {
+      "code": "431855005",
+      "display": "Chronic kidney disease stage 3",
+      "clinical_status": "active",
+      "onset_date": "2022-11-01",
+      "source_resource_id": "cond-002"
+    },
+    {
+      "code": "38341003",
+      "display": "Hypertension",
+      "clinical_status": "active",
+      "onset_date": "2010-06-15",
+      "source_resource_id": "cond-003"
+    },
+    {
+      "code": "267036007",
+      "display": "Dyslipidemia",
+      "clinical_status": "active",
+      "onset_date": "2012-09-20",
+      "source_resource_id": "cond-004"
+    }
+  ],
+  "active_medications": [
+    {
+      "code": "860975",
+      "display": "Metformin 500 MG Oral Tablet",
+      "status": "active",
+      "authored_on": "2015-03-10",
+      "source_resource_id": "med-001"
+    },
+    {
+      "code": "1373463",
+      "display": "Canagliflozin 100 MG Oral Tablet",
+      "status": "active",
+      "authored_on": "2022-01-15",
+      "source_resource_id": "med-002"
+    },
+    {
+      "code": "314076",
+      "display": "Lisinopril 10 MG Oral Tablet",
+      "status": "active",
+      "authored_on": "2010-06-15",
+      "source_resource_id": "med-003"
+    },
+    {
+      "code": "261962",
+      "display": "Ibuprofen 200 MG Oral Tablet",
+      "status": "active",
+      "authored_on": "2024-05-01",
+      "source_resource_id": "med-004"
+    }
+  ],
+  "ckd_staging": {
+    "stage": "G3b",
+    "label": "Moderately to severely decreased",
+    "egfr": 42.1
+  },
+  "glycemic_control": {
+    "classification": "Poorly controlled diabetes",
+    "hba1c": 9.5,
+    "alert": true
+  },
+  "clinical_flags": [
+    {
+      "type": "moderate_egfr",
+      "severity": "moderate",
+      "message": "eGFR 42.1 \u2014 Stage G3b. Review metformin dosing and nephrotoxic agents."
+    },
+    {
+      "type": "declining_egfr",
+      "severity": "high",
+      "message": "eGFR trending downward \u2014 assess for rapid progression (>5 mL/min/1.73m\u00b2/year)."
+    },
+    {
+      "type": "moderate_albuminuria",
+      "severity": "moderate",
+      "message": "UACR 180 mg/g \u2014 moderately increased albuminuria (A2). Consider ACEi/ARB if not on one."
+    },
+    {
+      "drug": "Metformin",
+      "severity": "moderate",
+      "flag": "dose_review",
+      "message": "Metformin dose review recommended at eGFR 42 (< 45). Consider dose reduction.",
+      "rule": "Reduce dose if eGFR 30-45; contraindicated if eGFR < 30"
+    },
+    {
+      "drug": "NSAID",
+      "severity": "moderate",
+      "flag": "caution",
+      "message": "NSAID use with caution at eGFR 42 (< 60). Monitor renal function.",
+      "rule": "Avoid if eGFR < 30; use with caution if eGFR < 60"
+    },
+    {
+      "type": "stale_data",
+      "severity": "warning",
+      "message": "EGFR: last result is 870 days old (threshold: 90 days)"
+    },
+    {
+      "type": "stale_data",
+      "severity": "warning",
+      "message": "HBA1C: last result is 1057 days old (threshold: 90 days)"
+    },
+    {
+      "type": "stale_data",
+      "severity": "warning",
+      "message": "UACR: last result is 1057 days old (threshold: 90 days)"
+    },
+    {
+      "type": "stale_data",
+      "severity": "warning",
+      "message": "SERUM_CREATININE: last result is 870 days old (threshold: 90 days)"
+    }
+  ],
+  "provenance": [
+    {
+      "metric": "egfr",
+      "source_resource_id": "obs-egfr-004",
+      "effective_date": "2024-07-15"
+    },
+    {
+      "metric": "hba1c",
+      "source_resource_id": "obs-hba1c-003",
+      "effective_date": "2024-01-10"
+    },
+    {
+      "metric": "uacr",
+      "source_resource_id": "obs-uacr-002",
+      "effective_date": "2024-01-10"
+    },
+    {
+      "metric": "serum_creatinine",
+      "source_resource_id": "obs-creat-002",
+      "effective_date": "2024-07-15"
+    },
+    {
+      "metric": "systolic_bp",
+      "source_resource_id": "obs-sbp-002",
+      "effective_date": "2024-07-15"
+    },
+    {
+      "metric": "diastolic_bp",
+      "source_resource_id": "obs-dbp-002",
+      "effective_date": "2024-07-15"
+    },
+    {
+      "metric": "glucose",
+      "source_resource_id": "obs-glucose-001",
+      "effective_date": "2024-07-15"
+    }
+  ]
+}
