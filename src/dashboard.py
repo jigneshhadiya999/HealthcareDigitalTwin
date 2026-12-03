@@ -721,25 +721,16 @@ if "9. Trust & Safety" in selected_sections:
     st.markdown("---")
     st.header("9️⃣ Trust & Safety Validation")
 
-    # Safety envelope
+    # Safety envelope: apply_safety_envelope returns the twin with a
+    # "safety_envelope" key. Pass a shallow copy so the loaded twin is not mutated.
     st.subheader("🛡️ Safety Envelope")
     try:
-        envelope = apply_safety_envelope(twin)
-        if isinstance(envelope, dict):
-            trust_level = envelope.get("trust_level", "UNKNOWN")
-            trust_colors = {
-                "HIGH": "🟢", "MODERATE": "🟡", "LOW": "🟠", "CRITICAL": "🔴",
-            }
-            trust_icon = trust_colors.get(trust_level, "⚪")
-            st.write(f"**Trust Level:** {trust_icon} **{trust_level}**")
-
-            if envelope.get("warnings"):
-                st.warning("Warnings:")
-                for w in envelope["warnings"]:
-                    st.write(f"  - {w}")
-
-            if envelope.get("flags"):
-                st.write(f"**Safety Flags:** {len(envelope['flags'])}")
+        envelope = apply_safety_envelope(dict(twin)).get("safety_envelope", {})
+        escalation = envelope.get("red_flag_check", {}).get("escalation_required", False)
+        st.write(f"**Escalation required:** {'🔴 YES' if escalation else '🟢 No'}")
+        st.write(f"**Safety version:** {envelope.get('safety_version', 'N/A')}")
+        if escalation:
+            st.warning(envelope.get("escalation_disclaimer", ""))
     except Exception as e:
         st.warning(f"Could not compute safety envelope: {e}")
 
@@ -768,34 +759,29 @@ if "9. Trust & Safety" in selected_sections:
         st.subheader("📋 Data Completeness")
         try:
             completeness = check_data_completeness(twin)
-            if isinstance(completeness, dict):
-                present = completeness.get("present_fields", [])
-                missing = completeness.get("missing_fields", [])
-                total = len(present) + len(missing)
-                pct = len(present) / total if total > 0 else 0
-                st.progress(pct, text=f"{len(present)}/{total} fields present ({pct:.0%})")
-                if missing:
-                    st.warning(f"Missing: {', '.join(missing)}")
-            elif isinstance(completeness, list):
-                if completeness:
-                    st.warning(f"Data completeness issues: {len(completeness)}")
-                    for c in completeness:
-                        st.write(f"  - {c}")
-                else:
-                    st.success("All required data fields present.")
+            # check_data_completeness checks 3 critical + 3 important labs
+            critical_missing = completeness.get("critical_missing", [])
+            important_missing = completeness.get("important_missing", [])
+            total_checked = 6
+            present_count = total_checked - len(critical_missing) - len(important_missing)
+            pct = completeness.get("score", 0.0)
+            st.progress(pct, text=f"{present_count}/{total_checked} key labs present ({pct:.0%})")
+            if critical_missing:
+                st.error(f"Critical missing: {', '.join(critical_missing)}")
+            if important_missing:
+                st.warning(f"Important missing: {', '.join(important_missing)}")
         except Exception as e:
             st.warning(f"Could not check completeness: {e}")
 
     # Red flags
     st.subheader("🚨 Red Flag Detection")
     try:
-        red_flags = check_red_flags(twin)
+        # check_red_flags returns a dict; the individual flags live under "flags"
+        red_flags = check_red_flags(twin).get("flags", [])
         if red_flags:
             for rf in red_flags:
-                if isinstance(rf, dict):
-                    st.error(f"🔴 {rf.get('message', rf.get('flag', str(rf)))}")
-                else:
-                    st.error(f"🔴 {rf}")
+                label = rf.get("message") or rf.get("trigger", "Red flag")
+                st.error(f"🔴 {label} → {rf.get('action', '')}")
         else:
             st.success("✅ No red flags detected.")
     except Exception as e:
@@ -803,19 +789,15 @@ if "9. Trust & Safety" in selected_sections:
 
     # Grounding check
     st.subheader("🔗 Data Grounding")
-    provenance = twin.get("provenance", [])
-    if provenance and isinstance(provenance, list):
-        try:
-            grounding = check_grounding(provenance)
-            if isinstance(grounding, dict):
-                st.write(f"**Grounded metrics:** {grounding.get('grounded_count', 'N/A')}")
-                st.write(f"**Ungrounded:** {grounding.get('ungrounded', 'N/A')}")
-            else:
-                st.write(f"Grounding result: {grounding}")
-        except Exception as e:
-            st.warning(f"Could not check grounding: {e}")
-    else:
-        st.info("No provenance data available for grounding verification.")
+    # check_grounding expects the full twin dict (it reads twin["labs"] and
+    # twin["provenance"] itself), not the provenance list.
+    try:
+        grounding = check_grounding(twin)
+        st.write(f"**Grounded labs:** {len(grounding.get('grounded', []))}")
+        st.write(f"**Ungrounded labs:** {len(grounding.get('ungrounded', []))}")
+        st.write(f"**Grounding score:** {grounding.get('score', 0.0):.0%}")
+    except Exception as e:
+        st.warning(f"Could not check grounding: {e}")
 
 
 # ======================================================================
