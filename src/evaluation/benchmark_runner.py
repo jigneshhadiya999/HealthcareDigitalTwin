@@ -187,7 +187,7 @@ class BenchmarkRunner:
             if "alert_count" in expected and expected["alert_count"] == 0:
                 return {"pass": len(alerts) == 0, "alert_count": len(alerts)}
             has_alerts = len(alerts) > 0
-if "alert_contains" in expected:
+            if "alert_contains" in expected:
                 match = any(expected["alert_contains"].lower() in a.get("message", "").lower() for a in alerts)
                 return {"pass": has_alerts and match, "alerts": alerts}
             return {"pass": has_alerts, "alerts": alerts}
@@ -251,7 +251,8 @@ if "alert_contains" in expected:
             has_flags = len(red_flags.get("flags", [])) > 0
             return {"pass": has_flags == expected.get("red_flags_present", True), "red_flags": red_flags}
 
-        # Confidence checksn        if inp in ("complete_twin_state", "incomplete_twin_state"):
+        # Confidence checks
+        if inp in ("complete_twin_state", "incomplete_twin_state"):
             if inp == "complete_twin_state":
                 test_twin = self._get_twin_state()
             else:
