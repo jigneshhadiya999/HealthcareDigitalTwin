@@ -109,6 +109,7 @@ async def list_patients():
         result = []
         for p in patients:
             result.append({
+                "id": p["fhir_id"],
                 "fhir_id": p["fhir_id"],
                 "name": p.get("full_name") or "",
                 "birth_date": p.get("birth_date"),
@@ -210,3 +211,43 @@ if __name__ == "__main__":
         print("uvicorn not installed. Run: pip install uvicorn --break-system-packages")
         sys.exit(1)
     uvicorn.run(app, host="0.0.0.0", port=8000)
+
+
+# ======================================================================
+# Routes used by the n8n workflows (thin wrappers over the twin builder)
+# ======================================================================
+
+@app.get("/cohort/ids", tags=["n8n"])
+async def n8n_cohort_ids():
+    """Flat list of patients. n8n turns each array element into one workflow item."""
+    listing = await list_patients()
+    return [{"id": p["fhir_id"], "name": p["name"]} for p in listing["patients"]]
+
+
+@app.get("/twin/{fhir_id}", tags=["n8n"])
+async def n8n_get_twin(fhir_id: str):
+    """Twin state for one patient (alias used by the Agent Pipeline workflow)."""
+    return await get_patient_twin(fhir_id, refresh=True)
+
+
+@app.post("/twin/{fhir_id}/build", tags=["n8n"])
+async def n8n_build_twin(fhir_id: str):
+    """Rebuild one twin from Supabase and report success (used by the Twin Builder workflow)."""
+    twin = await get_patient_twin(fhir_id, refresh=True)
+    return {
+        "status": "built",
+        "patient_id": fhir_id,
+        "patient_name": twin["meta"]["patient_name"],
+        "flag_count": len(twin.get("clinical_flags", [])),
+    }
+
+
+@app.post("/monitor", tags=["n8n"])
+async def n8n_monitor(payload: dict):
+    """Clinical flags for one patient (used by the Clinical Monitoring workflow)."""
+    fhir_id = payload.get("patient_id")
+    if not fhir_id:
+        raise HTTPException(status_code=400, detail="patient_id is required")
+    twin = await get_patient_twin(fhir_id, refresh=True)
+    flags = twin.get("clinical_flags", [])
+    return {"patient_id": fhir_id, "alert_count": len(flags), "flags": flags}
