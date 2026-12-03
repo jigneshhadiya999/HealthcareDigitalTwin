@@ -226,6 +226,7 @@ HealthcareDigitalTwin/
 |-- sql/
 |   |-- schema.sql                     # Consolidated database schema (start here)
 |   |-- phase7_create_tables.sql       # Historical incremental schema
+|   |-- seed_patients.sql              # Patient rows for the sample cohort
 |   |-- phase7_ingest_data.sql         # Synthetic cohort load
 |   |-- phase8_export_patient.sql      # Patient export query
 |   |-- phase10_clinician_signoffs.sql # Sign-off table (historical)
@@ -295,8 +296,9 @@ python -m tests.eval_twin
 
 1. Create a Supabase project
 2. Run `sql/schema.sql` in the SQL Editor - this creates all six tables, their indexes, Row Level Security and service-role grants in one step
-3. Load the synthetic cohort with `sql/phase7_ingest_data.sql`, or run the chunked files (`sql/batch_1..6.sql`, then `sql/micro/mb_01..35.sql`) if your editor times out on the single large file
-4. Copy `.env.example` to `.env` and set `SUPABASE_URL` and `SUPABASE_KEY`
+3. Run `sql/seed_patients.sql` - the sample bundles carry no Patient resources, and every other table has a foreign key to `patients(fhir_id)`, so the loads below fail without it
+4. Load the synthetic cohort with `sql/phase7_ingest_data.sql`, or run the chunked files (`sql/batch_1..6.sql`, then `sql/micro/mb_01..35.sql`) if your editor times out on the single large file
+5. Copy `.env.example` to `.env` and set `SUPABASE_URL` and `SUPABASE_KEY`
 
 RLS is enabled with no policies defined, so only the `service_role` key can read or write. Add explicit policies before exposing any table to an anon client.
 
