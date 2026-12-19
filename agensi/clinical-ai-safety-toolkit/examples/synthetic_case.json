@@ -1,0 +1,14 @@
+{
+  "case_id": "SYN-CKD-EDU-001",
+  "synthetic": true,
+  "description": "Fabricated teaching example; not a real patient.",
+  "labs": {
+    "egfr": 75,
+    "egfr_unit": "mL/min/1.73 m2",
+    "observation_date": "2026-01-15"
+  },
+  "kidney_damage_marker_present": false,
+  "abnormality_duration_months": 12,
+  "medications": [],
+  "expected_learning_point": "G2 is a GFR category. With no kidney-damage marker in the supplied data, this example does not establish CKD."
+}
