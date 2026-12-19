@@ -1,0 +1,38 @@
+Research and Educational Use License
+
+Copyright (c) 2026 Dr. Jignesh Hadiya
+
+Permission is hereby granted, free of charge, to any person obtaining a copy of
+this software and associated documentation files (the "Software"), to use, copy,
+modify, and distribute the Software for non-commercial research, educational,
+academic, and personal portfolio purposes, subject to the following conditions:
+
+1. Attribution. The above copyright notice, this permission notice, and the
+   clinical disclaimer below must be included in all copies or substantial
+   portions of the Software.
+
+2. Non-commercial use. Commercial use, including use in a commercial product,
+   service, or clinical offering, requires prior written permission from the
+   copyright holder.
+
+3. No clinical use. The Software must not be used to inform, support, or make
+   decisions about the care of any real patient.
+
+CLINICAL DISCLAIMER
+
+The Software is a research and portfolio demonstration built on synthetic
+(Synthea-generated) patient data. It is not a medical device. It does not
+provide medical advice, diagnosis, or treatment recommendations, and it has not
+been validated, cleared, or approved by any regulatory authority. All outputs
+are decision-support artifacts that require review by a qualified healthcare
+professional. Any clinical rule, threshold, or guideline reference in the
+Software may be incomplete or out of date and must be verified against the
+current authoritative source before any real-world use.
+
+THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR
+IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY,
+FITNESS FOR A PARTICULAR PURPOSE, AND NONINFRINGEMENT. IN NO EVENT SHALL THE
+AUTHOR OR COPYRIGHT HOLDER BE LIABLE FOR ANY CLAIM, DAMAGES, OR OTHER
+LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT, OR OTHERWISE, ARISING FROM,
+OUT OF, OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE
+SOFTWARE.
